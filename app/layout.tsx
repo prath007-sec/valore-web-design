@@ -5,25 +5,24 @@ import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeContext";
 import CookieBanner from "@/components/CookieBanner";
 import BackToTop from "@/components/BackToTop";
-import Script from "next/script";
 
 const siteUrl = "https://valorewebdesign.com";
 
 export const metadata: Metadata = {
   title: {
-    default: "Valore",
-    template: "%s | Valore",
+    default: "Website Design in Springfield, MO | Valore Web Design",
+    template: "%s | Valore Web Design",
   },
   description:
-    "Valore crafts custom web architecture, brand identity systems, and high-performance digital platforms with senior engineering rigor by Pratham Verma.",
+    "Website design in Springfield, MO. Valore builds fast, hand-coded websites for local businesses that want more customers from Google. Founded by Pratham Verma.",
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "./",
   },
   openGraph: {
-    title: "Valore",
+    title: "Website Design in Springfield, MO | Valore Web Design",
     description:
-      "Valore crafts custom web architecture, brand identity systems, and high-performance digital platforms with senior engineering rigor by Pratham Verma.",
+      "Website design in Springfield, MO. Valore builds fast, hand-coded websites for local businesses that want more customers from Google. Founded by Pratham Verma.",
     url: siteUrl,
     siteName: "Valore",
     locale: "en_US",
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Valore",
     description:
-      "Valore crafts custom web architecture, brand identity systems, and high-performance digital platforms with senior engineering rigor by Pratham Verma.",
+      "Website design in Springfield, MO. Valore builds fast, hand-coded websites for local businesses that want more customers from Google. Founded by Pratham Verma.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -68,7 +67,10 @@ export const metadata: Metadata = {
     "high-performance web design",
     "Stripe integration",
     "edge infrastructure",
-    "Springfield MO web designer"
+    "Springfield MO web designer",
+    "website design Springfield MO",
+    "web design Springfield Missouri",
+    "Valore Web Design"
   ],
   authors: [{ name: "Pratham Verma" }],
   creator: "Pratham Verma",
@@ -102,7 +104,8 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-[#D4AF37]/20 selection:text-[#D4AF37] transition-colors duration-300" suppressHydrationWarning>
         <ThemeProvider>
-          <Script
+          {/* Plain <script> so the JSON-LD is in the server HTML (next/script injects it client-side). */}
+          <script
             id="schema-org"
             type="application/ld+json"
             dangerouslySetInnerHTML={{
@@ -110,20 +113,34 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@graph": [
                   {
-                    "@type": "Organization",
+                    "@type": ["Organization", "ProfessionalService"],
                     "@id": `${siteUrl}/#organization`,
-                    name: "Valore",
-                    alternateName: ["Studio Valore", "Valore Web Design", "Valore Digital Identity"],
+                    name: "Valore Web Design",
+                    alternateName: ["Valore", "Studio Valore", "Valore Digital Identity"],
+                    logo: `${siteUrl}/favicon.svg`,
+                    image: `${siteUrl}/og-image.png`,
+                    address: {
+                      "@type": "PostalAddress",
+                      addressLocality: "Springfield",
+                      addressRegion: "MO",
+                      addressCountry: "US",
+                    },
                     url: siteUrl,
                     email: "contact@valorewebdesign.com",
                     description:
-                      "Valore crafts custom web architecture, brand identity systems, and high-performance digital platforms with senior engineering rigor by Pratham Verma.",
+                      "Website design in Springfield, MO. Valore builds fast, hand-coded websites for local businesses that want more customers from Google. Founded by Pratham Verma.",
                     foundingDate: "2025",
                     founder: [
                       { "@type": "Person", name: "Pratham Verma", jobTitle: "Founder & Lead Architect" }
                     ],
                     sameAs: [],
                     areaServed: [
+                      { "@type": "City", name: "Springfield, MO" },
+                      { "@type": "City", name: "Nixa, MO" },
+                      { "@type": "City", name: "Ozark, MO" },
+                      { "@type": "City", name: "Republic, MO" },
+                      { "@type": "City", name: "Joplin, MO" },
+                      { "@type": "City", name: "Branson, MO" },
                       { "@type": "Country", name: "US" },
                     ],
                   },

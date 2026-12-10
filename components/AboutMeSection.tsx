@@ -54,7 +54,7 @@ export default function AboutMeSection() {
               className="mb-4"
             >
               <span className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
-                Studio Philosophy &bull; Leadership
+                Springfield, Missouri &bull; Studio Philosophy
               </span>
             </motion.div>
 
@@ -71,7 +71,11 @@ export default function AboutMeSection() {
             />
 
             <p className="text-muted-foreground font-sans text-sm sm:text-base leading-relaxed mb-6">
-              Founded and led by <strong className="text-foreground font-semibold">Pratham Verma</strong>, Studio Valore engineers custom digital systems for ambitious founders and enterprises who demand uncompromising craft.
+              Founded and led by <strong className="text-foreground font-semibold">Pratham Verma</strong> in <strong className="text-foreground font-semibold">Springfield, Missouri</strong>, Valore engineers custom websites and digital systems for local businesses that want more customers finding them on Google.
+            </p>
+
+            <p className="text-muted-foreground font-sans text-xs sm:text-sm leading-relaxed mb-6">
+              Local means you can meet the person building your site, in person, in the 417. We work with businesses across Springfield, Nixa, Ozark, Republic, Joplin and Branson, and we know what people around here search for when they need you.
             </p>
 
             <p className="text-muted-foreground font-sans text-xs sm:text-sm leading-relaxed mb-10">
@@ -131,6 +135,9 @@ export default function AboutMeSection() {
                 </h3>
                 <p className="font-mono text-xs text-muted-foreground mt-1">
                   Lead Architect &bull; Pratham Verma
+                </p>
+                <p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase mt-2">
+                  Springfield, MO &bull; Est. 2025
                 </p>
               </div>
               <ValoreLogo iconOnly size="sm" />

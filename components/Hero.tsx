@@ -246,7 +246,7 @@ export default function Hero() {
                           type="text"
                           value={budget}
                           onChange={(e) => setBudget(e.target.value)}
-                          placeholder="e.g. $1,000 – $2,500"
+                          placeholder="e.g. $1,500 – $2,500"
                           className={fieldClass}
                         />
                       </div>

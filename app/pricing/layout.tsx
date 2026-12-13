@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const title = "Investment & Scopes";
 const description =
-  "Tailored engagement models with no locked surprises. Compare web launch, AI chatbot and retainer options, then book a 15-minute call for a custom scope.";
+  "Fixed, published prices: custom websites from $1,497, a $1,997 Switch & Own move, and care plans from $99/month. No contracts, and you own your site.";
 
 export const metadata: Metadata = {
   title,

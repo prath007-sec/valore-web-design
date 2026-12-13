@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const title = "Specification Received";
 const description =
-  "Your request has reached Valore. Check your inbox for confirmation, then expect a pre-call review and a tailored scope with clear milestones and timeline.";
+  "Your request has reached Valore. Expect a personal reply within 24 hours with next steps.";
 
 export const metadata: Metadata = {
   title,

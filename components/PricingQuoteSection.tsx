@@ -16,6 +16,8 @@ export default function PricingQuoteSection() {
       tagline: "Essential Custom Production",
       description: "A pristine, handcrafted web architecture engineered to replace outdated sites and establish commanding market credibility.",
       icon: Globe,
+      price: "$1,497",
+      priceNote: "one-time · 1–5 pages",
       timeline: "Delivery in 1–2 Weeks",
       specs: [
         "100% custom responsive architecture (Zero templates)",
@@ -34,6 +36,8 @@ export default function PricingQuoteSection() {
       tagline: "Custom Architecture + Payment Rails",
       description: "Our comprehensive digital system. Hand-coded Next.js web application paired with Stripe checkout pipelines and automated backend workflows.",
       icon: Layers,
+      price: "$2,497",
+      priceNote: "one-time · bookings, payments & automation",
       timeline: "Delivery in 2–3 Weeks",
       specs: [
         "Everything in Rapid Web Commission",
@@ -54,7 +58,9 @@ export default function PricingQuoteSection() {
       tagline: "Continuous Engineering & Systems Advisory",
       description: "A dedicated monthly engineering partnership keeping your web platform blazing fast and evolving your digital infrastructure continuously.",
       icon: ShieldCheck,
-      timeline: "Monthly Partnership SLA",
+      price: "$99/mo",
+      priceNote: "Care plan · Growth plan $349/mo",
+      timeline: "Month-to-Month, No Contract",
       specs: [
         "Continuous performance audits & Core Web Vitals maintenance",
         "Architecting new backend workflows as business expands",
@@ -105,7 +111,7 @@ export default function PricingQuoteSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.25 }}
           >
-            Every business problem is unique. We provide guaranteed milestone scopes with zero hidden fees, delivered with senior engineering rigor.
+            Fixed prices, published up front. No hidden fees, no long contracts, and you own your site and domain.
           </motion.p>
         </div>
 
@@ -157,6 +163,13 @@ export default function PricingQuoteSection() {
                     {tier.description}
                   </p>
 
+                  <div className="mb-5">
+                    <p className="font-sans font-bold text-4xl tracking-tight text-foreground">
+                      {tier.price}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1">{tier.priceNote}</p>
+                  </div>
+
                   <div className="inline-block font-mono text-[11px] tracking-wider uppercase text-foreground mb-8 py-1 px-3 rounded-full bg-muted border border-border">
                     {tier.timeline}
                   </div>
@@ -196,6 +209,26 @@ export default function PricingQuoteSection() {
               </motion.div>
             );
           })}
+        </div>
+
+        {/* Switch & Own: fixed-price move off a site builder or rented template */}
+        <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="font-sans font-bold text-lg text-foreground uppercase tracking-tight">
+              Switch &amp; Own <span className="text-[#D4AF37]">$1,997</span>
+            </p>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1 max-w-2xl">
+              Stuck on Wix, Squarespace or a rented template site? We rebuild it, move all your content and
+              set up redirects for a fixed price. Then the code and the domain are yours.
+            </p>
+          </div>
+          <Link
+            href={`${pathname}?tier=${encodeURIComponent("Switch & Own")}#book-discovery`}
+            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full border border-border bg-muted/50 text-foreground hover:bg-foreground hover:text-background py-3.5 px-6 font-mono text-[11px] tracking-wider uppercase transition-all duration-200"
+          >
+            Plan My Switch
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </section>

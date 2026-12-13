@@ -10,9 +10,9 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "Why do you provide tailored scopes instead of flat fixed rates?",
+    question: "Are the prices fixed?",
     answer:
-      "Every business has distinct operational bottlenecks. A local business needing a digital footprint and local SEO has completely different requirements than a growing enterprise wanting a custom 24/7 AI customer service chatbot and automated CRM pipeline. We deliver a comprehensive, tailored preliminary blueprint and scope aligned directly with your ROI.",
+      "Yes. A Rapid Web Commission is $1,497, a Flagship Digital Platform is $2,497 and a Switch & Own move is $1,997. The care plan is $99 a month and the Growth plan $349 a month, month to month. If your project needs something outside a package, such as a custom AI chatbot or extra integrations, you get a written fixed quote before any work starts.",
   },
   {
     question: "What specific bottlenecks does your AI consulting solve?",

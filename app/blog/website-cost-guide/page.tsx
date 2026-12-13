@@ -105,15 +105,16 @@ export default function WebsiteCostGuide() {
               <p
                 className="text-muted-foreground transition-colors duration-300 mb-4 font-sans text-xs leading-relaxed"
               >
-                Here&apos;s what you can generally expect for custom-built sites in
-                2026:
+                Here&apos;s what small businesses around Springfield, MO were
+                quoted in late 2026, from each provider&apos;s published prices:
               </p>
               <ul className="space-y-2 mb-6">
                 {[
-                  "Single-page landing site: $300–$500",
-                  "Multi-page business site (3–5 pages): $700–$1,200",
-                  "Full web application with backend: $1,500+",
-                  "E-commerce store: $1,000–$3,000+",
+                  "DIY site builders (Wix, Squarespace, GoDaddy): $10–$159 per month, and you build it yourself",
+                  "Rented template sites from marketing vendors: often $0 down, then $100–$400 per month for as long as you stay",
+                  "Small local studios: about $2,500–$6,000 for a custom site",
+                  "Full-service agencies: $12,000–$18,000 and up",
+                  "Valore: custom sites from $1,497, optional care plan from $99 per month",
                 ].map((item) => (
                   <li
                     key={item}
@@ -137,7 +138,7 @@ export default function WebsiteCostGuide() {
               <p
                 className="text-muted-foreground transition-colors duration-300 mb-4 font-sans text-xs leading-relaxed"
               >
-                Template-based builders like Squarespace or Wix charge $15–$50 per
+                Template-based builders like Squarespace or Wix charge $10–$159 per
                 month, but you trade ownership, performance, and flexibility. A
                 custom site costs more upfront but gives you full ownership, better
                 performance, and a design that actually fits your brand.

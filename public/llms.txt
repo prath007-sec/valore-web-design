@@ -30,9 +30,10 @@
 - **Harbor & Hearth** (Ann Arbor, MI): Real estate listing pipeline with dynamic property filtering and automated lead dispatch. Live: https://harbor-hearth.vercel.app/
 
 ## Milestone Investment Tiers
-- **Launch Architecture**: $1,800 one-time (5 custom pages, sub-80ms edge delivery, 100/100 Lighthouse).
-- **Commercial System**: $3,600 one-time (Full custom architecture, interactive workflows, Stripe checkout, advanced SEO schema).
-- **Enterprise Custom Platform**: $6,500+ (High-intent web application, custom database/APIs, AI automation integrations).
+- **Rapid Web Commission**: $1,497 one-time (1–5 custom pages, tap-to-call, local search setup), delivered in 1–2 weeks.
+- **Flagship Digital Platform**: $2,497 one-time (online booking or Stripe payments, lead routing, automation), delivered in 2–3 weeks.
+- **Switch & Own**: $1,997 fixed (move off Wix, Squarespace or a rented template site; content, redirects, code and domain handed over).
+- **Care plan**: $99/month (hosting, updates, speed, fixes). **Growth plan**: $349/month (care plus local search, Google posts, monthly report). Month-to-month, no contracts.
 
 ## Canonical Endpoints
 - Homepage: https://valorewebdesign.com

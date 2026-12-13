@@ -7,11 +7,11 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   const navItems = [
-    { label: "Selected Work", href: "/work" },
-    { label: "Capabilities", href: "/#services" },
-    { label: "Commission Tiers", href: "/#pricing" },
-    { label: "Development Process", href: "/process" },
-    { label: "Studio Philosophy", href: "/#about-me" },
+    { label: "Work", href: "/work" },
+    { label: "Services", href: "/#services" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Process", href: "/process" },
+    { label: "Blog", href: "/blog" },
   ];
 
   return (
@@ -22,17 +22,17 @@ export default function Footer() {
           <div className="md:col-span-5 flex flex-col items-start gap-5">
             <ValoreLogo size="sm" />
             <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed max-w-sm mt-1 font-sans">
-              Founded and engineered by <strong className="text-foreground font-semibold">Pratham Verma</strong>. Equipping ambitious brands and enterprises with custom web architecture, sub-second latency, and aesthetic supremacy.
+              Founded and engineered by <strong className="text-foreground font-semibold">Pratham Verma</strong>. Fast, custom websites and AI tools for local businesses in Springfield, MO and beyond.
             </p>
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1 text-[10px] font-mono tracking-[0.2em] text-muted-foreground uppercase">
-              Studio Valore &bull; Est. 2025
+              Springfield, MO &bull; Est. 2025
             </div>
           </div>
 
           {/* Quick Links */}
           <div className="md:col-span-3">
             <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-5">
-              Index
+              Pages
             </p>
             <ul className="space-y-1 sm:space-y-3 font-mono text-[11px] tracking-wider uppercase text-muted-foreground">
               {navItems.map((item) => (
@@ -54,10 +54,10 @@ export default function Footer() {
           <div className="md:col-span-4 flex flex-col justify-between">
             <div>
               <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-5">
-                Direct Inquiries
+                Contact
               </p>
               <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                Have a new commission in mind or require custom architectural review?
+                Have a project in mind? Email us or book a free 15-minute call.
               </p>
               <a
                 href="mailto:contact@valorewebdesign.com"
@@ -71,7 +71,7 @@ export default function Footer() {
               href="/#book-discovery"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-foreground text-background font-mono text-[11px] tracking-wider uppercase px-6 py-3.5 hover:opacity-90 transition-all shadow-md active:scale-[0.97] w-fit"
             >
-              <RollingText duplicateClassName="text-background">Initiate Project Spec</RollingText>
+              <RollingText duplicateClassName="text-background">Book a Free Call</RollingText>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
@@ -92,7 +92,7 @@ export default function Footer() {
             </Link>
             <span>&middot;</span>
             <Link href="/contact" className="inline-flex items-center min-h-8 sm:min-h-0 hover:text-foreground transition-colors">
-              Direct Contact
+              Contact
             </Link>
           </div>
         </div>

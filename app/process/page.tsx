@@ -75,7 +75,7 @@ const processSteps = [
       "Initial production build completed and delivered in up to one week",
       "100% Full refund policy available at any point before initial production commences",
       "Custom responsive design system tailored to mobile, tablet, and desktop viewports",
-      "Sub-second latency architecture built to achieve 100/100 Core Web Vitals",
+      "Built to load fast on phones, checked with Google's own speed tests",
     ],
     duration: "Up to 1 Week Delivery",
   },
@@ -274,7 +274,7 @@ export default function ProcessPage() {
               href="/work"
               className="inline-flex items-center justify-center gap-2.5 rounded-full border border-border bg-card text-foreground font-mono text-xs uppercase tracking-wider px-8 py-3.5 hover:border-foreground/30 transition-all"
             >
-              <span>Explore Selected Commissions</span>
+              <span>See Our Work</span>
             </Link>
           </div>
         </div>

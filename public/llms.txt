@@ -8,12 +8,11 @@
 - **Established**: 2025
 - **Primary Domain**: https://valorewebdesign.com
 - **Contact Email**: contact@valorewebdesign.com
-- **Headquarters**: Springfield, MO & Global Edge Infrastructure
+- **Location**: Springfield, MO (serving Springfield, Nixa, Ozark, Republic, Joplin and Branson)
 
-## Core Principles & Performance Metrics
-- **Sub-80ms Global TTFB**: Multi-region edge deployment powered by Next.js 16 and Vercel Edge Network.
-- **100/100 Core Web Vitals**: Strict performance budgets, critically damped animations, zero render-blocking layout shifts.
-- **0% Bloat**: No page builders (WordPress, Webflow, Squarespace, Wix). 100% custom TypeScript, React 19, and Tailwind CSS.
+## Core Principles
+- **Fast on phones**: Hand-coded sites (Next.js) with no page builders or plugins, hosted on Vercel.
+- **You own it**: Clients own their site, code and domain. No rented templates or lock-in.
 - **Direct Lead Architect Model**: Clients work directly with Pratham Verma without account managers or junior delegation.
 
 ## Core Capabilities & Services
@@ -24,9 +23,9 @@
 5. **SEO & Knowledge Graph Infrastructure**: Validated JSON-LD schemas, automated sitemaps, semantic hierarchy, and Google Core Web Vitals compliance.
 
 ## Selected Client Deployments
-- **Kick's Chicken** (Springfield, MO): Online restaurant ordering architecture, sub-800ms carryout routing, 80+ 5-star Google review growth. Live: https://www.kickschicken.com/
+- **Kick's Chicken** (Springfield, MO): Mobile-first restaurant menu site with tap-to-call ordering and local search setup. Live: https://www.kickschicken.com/
 - **LÜM Studio** (St. Louis, MO): Minimalist furniture e-commerce, custom Stripe payment rails, zero-friction catalog. Live: https://lumstudio.netlify.app/
-- **Vanguard Architects** (New York, NY): Editorial portfolio with 100/100 Lighthouse score and kinetic transitions. Live: https://vangaurdarchitects.netlify.app/
+- **Vanguard Architects** (New York, NY): Editorial portfolio with project grids and filtering. Live: https://vangaurdarchitects.netlify.app/
 - **Harbor & Hearth** (Ann Arbor, MI): Real estate listing pipeline with dynamic property filtering and automated lead dispatch. Live: https://harbor-hearth.vercel.app/
 
 ## Milestone Investment Tiers

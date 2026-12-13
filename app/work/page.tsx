@@ -44,13 +44,13 @@ const projects = [
     problem:
       "During peak lunch and dinner rushes, phone lines backed up with customers asking about menu options, sauces, and store hours. Their paper menus and social photos could not properly spotlight high-margin loaded macs and signature tenders, and diners lacked an instant mobile carryout interface.",
     solution:
-      "Engineered a custom, mobile-optimized web app featuring a categorized 20+ item visual menu, Springfield local business JSON-LD schema, interactive item customization modals, and automated dual marquee social proof highlighting 80+ 5-star Google reviews.",
+      "Built a custom, mobile-first website with a categorized visual menu, item detail pop-ups, a scrolling strip of real Google reviews, and local business markup so Springfield searches can find it.",
     result:
-      "Staff phone time dropped significantly as customers checked items and sauces online before ordering. 4.6★ local visibility surged across Springfield search queries, driving immediate foot traffic and establishing the exact infrastructure for automated online ordering.",
+      "Customers can now check the menu, sauces and hours on their phone before they call, and the site is ready for online ordering when the restaurant wants it.",
     elements: [
       "Interactive 20+ item visual menu with customization detail modals",
       "Springfield, MO LocalBusiness schema & geographic search ranking",
-      "Dynamic dual-marquee live Google reviews ticker with 80+ ratings",
+      "Scrolling strip of real Google reviews",
       "One-tap mobile call-to-order routing and native maps integration",
       "Sub-second page speeds with zero third-party ordering commissions",
     ],
@@ -139,7 +139,7 @@ export default function WorkPage() {
       <section className="pt-32 pb-16 bg-background transition-colors duration-300 relative">
         <div className="mx-auto max-w-[1100px] px-6">
           <div className="mb-8">
-            <Breadcrumbs items={[{ label: "Selected Commissions", href: "/work" }]} />
+            <Breadcrumbs items={[{ label: "Work", href: "/work" }]} />
           </div>
 
           <motion.div

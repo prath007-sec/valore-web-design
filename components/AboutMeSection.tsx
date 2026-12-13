@@ -1,186 +1,99 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Terminal } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import ValoreLogo from "./ui/ValoreLogo";
 import MaskedText from "./ui/MaskedText";
-import RollingText from "./ui/RollingText";
 
-const TECH_STACK = [
-  { name: "Next.js 16", category: "React 19 & Turbopack" },
-  { name: "Vercel Edge", category: "Global Serverless Compute" },
-  { name: "TypeScript 5", category: "Strict Type Safety" },
-  { name: "Tailwind CSS 4", category: "Modern Styling Engine" },
-  { name: "Stripe", category: "Global Payment Infrastructure" },
-  { name: "Framer Motion", category: "Kinetic Micro-Interactions" },
+const principles = [
+  { title: "You talk to the builder", desc: "No account managers. You work directly with Pratham, start to finish." },
+  { title: "You own everything", desc: "Your site, code and domain are yours. No rented templates, no lock-in." },
+  { title: "No long contracts", desc: "Fixed prices up front, and care plans are month to month." },
+];
+
+const steps = [
+  { title: "Free 15-minute call", desc: "We talk about your business and what your site needs to do." },
+  { title: "A homepage mockup", desc: "You see your new homepage before you commit to anything." },
+  { title: "Live in 1–2 weeks", desc: "We build, you review, and your site goes live." },
 ];
 
 export default function AboutMeSection() {
-  const principles = [
-    {
-      num: "01",
-      title: "Direct Founder Access",
-      desc: "Zero junior account managers or telephone tag. You collaborate directly with the lead engineer and strategist building your platform.",
-    },
-    {
-      num: "02",
-      title: "Hand-Coded Clean Architecture",
-      desc: "Engineered from a blank canvas in Next.js. No bloated WordPress themes, no fragile plugins, and zero recurring template subscriptions.",
-    },
-    {
-      num: "03",
-      title: "Sub-Second Latency",
-      desc: "Every asset, query, and render pass is audited for 100/100 Core Web Vitals to maximize organic search authority and conversion rates.",
-    },
-    {
-      num: "04",
-      title: "Full Intellectual Property",
-      desc: "You own 100% of the custom Git repository, design tokens, and production assets upon deployment with zero licensing lock-in.",
-    },
-  ];
-
   return (
-    <section className="bg-background text-foreground border-b border-border relative overflow-hidden py-28 sm:py-36 transition-colors duration-300">
-      <div className="mx-auto max-w-[1140px] px-6 relative z-10">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Left Column: Studio Narrative */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="mb-4"
-            >
-              <span className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
-                Springfield, Missouri &bull; Studio Philosophy
-              </span>
-            </motion.div>
-
+    <section className="bg-background text-foreground border-b border-border py-24 sm:py-32 transition-colors duration-300">
+      <div className="mx-auto max-w-[1140px] px-6">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Story */}
+          <div className="lg:col-span-7">
+            <span className="font-mono text-[11px] tracking-[0.25em] text-muted-foreground uppercase">
+              Springfield, Missouri
+            </span>
             <MaskedText
               as="h2"
-              text={[
-                "SENIOR ARCHITECTURE.",
-                "ZERO AGENCY BUREAUCRACY."
-              ]}
-              className="text-foreground font-sans font-bold leading-[1.05] tracking-[-0.03em] uppercase mb-6"
+              text={["A LOCAL STUDIO.", "ONE PERSON YOU KNOW."]}
+              className="mt-3 mb-6 text-foreground font-sans font-bold leading-[1.02] tracking-[-0.03em] uppercase"
               lineClassName="text-[clamp(2rem,4.5vw,3.25rem)] text-foreground"
               delay={0.1}
-              stagger={0.12}
+              stagger={0.1}
             />
 
-            <p className="text-muted-foreground font-sans text-sm sm:text-base leading-relaxed mb-6">
-              Founded and led by <strong className="text-foreground font-semibold">Pratham Verma</strong> in <strong className="text-foreground font-semibold">Springfield, Missouri</strong>, Valore engineers custom websites and digital systems for local businesses that want more customers finding them on Google.
+            <p className="text-muted-foreground font-sans text-base leading-relaxed mb-5">
+              Founded and led by <strong className="text-foreground font-semibold">Pratham Verma</strong> in{" "}
+              <strong className="text-foreground font-semibold">Springfield, Missouri</strong>, Valore builds custom websites
+              and digital systems for local businesses that want more customers finding them on Google.
+            </p>
+            <p className="text-muted-foreground font-sans text-sm sm:text-base leading-relaxed mb-10">
+              Local means you can meet the person building your site, in person, in the 417. We work with businesses across
+              Springfield, Nixa, Ozark, Republic, Joplin and Branson, and we know what people around here search for when they
+              need you.
             </p>
 
-            <p className="text-muted-foreground font-sans text-xs sm:text-sm leading-relaxed mb-6">
-              Local means you can meet the person building your site, in person, in the 417. We work with businesses across Springfield, Nixa, Ozark, Republic, Joplin and Branson, and we know what people around here search for when they need you.
-            </p>
-
-            <p className="text-muted-foreground font-sans text-xs sm:text-sm leading-relaxed mb-10">
-              Traditional marketing agencies outsource their development to bloated templates and overburdened juniors. We work on a selective, high-touch retainer model — crafting every digital touchpoint with architectural precision, sub-second performance, and aesthetic authority.
-            </p>
-
-            {/* Principles Grid */}
-            <div className="grid sm:grid-cols-2 gap-4 w-full mb-10">
+            <ul className="grid gap-4 sm:grid-cols-3 mb-10">
               {principles.map((item) => (
-                <div
-                  key={item.num}
-                  className="p-5 rounded-2xl bg-card border border-border hover:border-foreground/30 transition-all shadow-sm"
-                >
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground block mb-2">
-                    {item.num} {"//"} PRINCIPLE
-                  </span>
-                  <h4 className="font-sans font-bold text-xs uppercase tracking-wider text-foreground mb-1.5">
-                    {item.title}
-                  </h4>
-                  <p className="text-muted-foreground text-xs leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
+                <li key={item.title} className="border-t border-border pt-4">
+                  <h3 className="font-sans font-bold text-sm text-foreground">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="#book-discovery"
-                className="group relative inline-flex items-center gap-2 rounded-full bg-foreground text-background font-mono text-[11px] tracking-wider uppercase px-7 py-3.5 hover:opacity-90 transition-all shadow-md active:scale-[0.97]"
-              >
-                <RollingText duplicateClassName="text-background">Schedule Consultation</RollingText>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-
-              <Link
-                href="/work"
-                className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <RollingText duplicateClassName="text-foreground">View Production Archive</RollingText>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+            <a
+              href="#book-discovery"
+              className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background font-mono text-[11px] font-bold tracking-wider uppercase px-7 py-3.5 hover:opacity-90 transition-opacity"
+            >
+              Book a free call
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           </div>
 
-          {/* Right Column: Technical Terminal */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            {/* Monogram Card */}
-            <div className="rounded-3xl border border-border bg-card p-7 flex items-center justify-between shadow-md">
+          {/* How it works */}
+          <motion.div
+            className="lg:col-span-5 rounded-3xl border border-border bg-card p-7 sm:p-8"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="flex items-center justify-between border-b border-border pb-5">
               <div>
-                <span className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase block mb-1">
-                  Studio Registry
-                </span>
-                <h3 className="font-sans font-bold text-lg text-foreground uppercase tracking-tight">
-                  Valore Studio Practice
-                </h3>
-                <p className="font-mono text-xs text-muted-foreground mt-1">
-                  Lead Architect &bull; Pratham Verma
-                </p>
-                <p className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase mt-2">
-                  Springfield, MO &bull; Est. 2025
-                </p>
+                <p className="font-sans font-bold text-lg text-foreground">How it works</p>
+                <p className="text-sm text-muted-foreground mt-0.5">Pratham Verma · Founder</p>
               </div>
               <ValoreLogo iconOnly size="sm" />
             </div>
-
-            {/* Technical Stack Card */}
-            <div className="rounded-3xl border border-border bg-card p-7 shadow-md">
-              <div className="flex items-center justify-between pb-4 border-b border-border mb-5">
-                <div className="flex items-center gap-2">
-                  <Terminal className="h-4 w-4 text-muted-foreground" />
-                  <span className="font-mono text-xs uppercase tracking-wider text-foreground font-semibold">
-                    Primary Production Stack
+            <ol className="mt-6 space-y-6">
+              {steps.map((step, i) => (
+                <li key={step.title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border font-mono text-xs text-foreground">
+                    {i + 1}
                   </span>
-                </div>
-                <span className="font-mono text-[10px] text-muted-foreground">
-                  v2026.4
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                {TECH_STACK.map((tech) => (
-                  <div
-                    key={tech.name}
-                    className="p-3.5 rounded-xl bg-muted/40 border border-border flex flex-col justify-center"
-                  >
-                    <span className="font-sans font-bold text-xs text-foreground">
-                      {tech.name}
-                    </span>
-                    <span className="font-mono text-[9px] text-muted-foreground uppercase mt-0.5">
-                      {tech.category}
-                    </span>
+                  <div>
+                    <p className="font-sans font-semibold text-sm text-foreground">{step.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.desc}</p>
                   </div>
-                ))}
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-[10px] font-mono uppercase text-muted-foreground">
-                <span className="text-foreground font-semibold">
-                  Global Edge Deployed
-                </span>
-                <span>Sub-80ms Latency</span>
-              </div>
-            </div>
-          </div>
+                </li>
+              ))}
+            </ol>
+          </motion.div>
         </div>
       </div>
     </section>

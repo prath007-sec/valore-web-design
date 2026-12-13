@@ -73,7 +73,7 @@ export default function ValoreLogo({
             className={`font-sans tracking-[0.14em] uppercase mt-1.5 font-medium transition-colors duration-300 text-[var(--logo-subtext)] ${current.sub} ${taglineClassName}`}
             style={{ color: "var(--logo-subtext)" }}
           >
-            DIGITAL IDENTITY FIRM & AI CONSULTING
+            WEB DESIGN · SPRINGFIELD, MO
           </span>
         </div>
       )}

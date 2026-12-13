@@ -10,10 +10,10 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { label: "Selected Work", href: "/work" },
-  { label: "Capabilities", href: "/#services" },
-  { label: "Studio", href: "/#about-me" },
-  { label: "Process", href: "/process" },
+  { label: "Work", href: "/work" },
+  { label: "Services", href: "/#services" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/#about-me" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -102,13 +102,13 @@ export default function Navbar() {
               )}
             </button>
 
-            {/* Apple-style Initiate Project CTA */}
+            {/* Book a call CTA */}
             <Link
               href="/#book-discovery"
               className="group hidden sm:inline-flex items-center rounded-full bg-foreground text-background px-5 py-2 text-[11px] font-mono tracking-[0.18em] uppercase transition-all duration-300 hover:opacity-90 shadow-md active:scale-[0.96]"
             >
               <RollingText duplicateClassName="text-background">
-                Initiate Project
+                Book a Call
               </RollingText>
             </Link>
 
@@ -161,7 +161,7 @@ export default function Navbar() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="w-full inline-flex items-center justify-center rounded-full bg-foreground text-background font-mono text-xs tracking-wider uppercase py-4 px-6 active:scale-[0.96] shadow-xl"
                 >
-                  Initiate Project Spec
+                  Book a Free Call
                 </Link>
 
                 <Link

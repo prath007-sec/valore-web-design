@@ -8,14 +8,14 @@ import ScrambleText from "@/components/ui/ScrambleText";
 
 export default function NotFound() {
   useEffect(() => {
-    document.title = "404 Not Found | Valore";
+    document.title = "Page not found | Valore Web Design";
   }, []);
   const quickLinks = [
-    { label: "Flagship Homepage", href: "/", desc: "Core studio overview & capabilities" },
-    { label: "Selected Commissions", href: "/work", desc: "Live production portfolio & case studies" },
-    { label: "Investment & Scopes", href: "/pricing", desc: "Milestone pricing specifications" },
-    { label: "Architectural Process", href: "/process", desc: "Our 5-stage engineering delivery" },
-    { label: "Direct Consultation", href: "/contact", desc: "Initiate custom architecture inquiry" },
+    { label: "Home", href: "/", desc: "What we do and recent work" },
+    { label: "Work", href: "/work", desc: "Websites we've built" },
+    { label: "Pricing", href: "/pricing", desc: "Fixed prices, published up front" },
+    { label: "Process", href: "/process", desc: "How a project runs, step by step" },
+    { label: "Contact", href: "/contact", desc: "Email us or book a free call" },
   ];
 
   return (
@@ -51,7 +51,7 @@ export default function NotFound() {
             className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-7 py-3.5 font-mono text-xs uppercase tracking-wider font-semibold hover:opacity-90 active:scale-[0.98] transition-all shadow-md"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Return to Flagship Architecture</span>
+            <span>Back to the Homepage</span>
           </Link>
         </div>
 

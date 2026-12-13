@@ -41,3 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env.local
+
+# Client contracts and other private files: never commit (the repo is public)
+Assets/

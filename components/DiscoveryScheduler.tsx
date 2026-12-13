@@ -1,9 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, Clock, Check, Sparkles, Send, Bot, Globe, Zap, ArrowRight, Loader2, ShieldCheck } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
+import { Calendar, Clock, Check, Sparkles, Bot, Globe, Zap, ArrowRight, Loader2, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { submitInquiry, inquiryMailto, type Inquiry } from "@/lib/submitInquiry";
+import InquiryError from "./InquiryError";
+
+// The dates depend on "today", so they are only computed in the browser.
+// Computing them during prerender baked the build date into the HTML and caused a
+// hydration mismatch (React error #418).
+const subscribeNoop = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(subscribeNoop, () => true, () => false);
+}
 
 // Generate next 5 business days
 const getUpcomingBusinessDays = () => {
@@ -45,9 +54,12 @@ const CONSULTATION_TOPICS = [
 
 export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: string }) {
   const router = useRouter();
-  const businessDays = getUpcomingBusinessDays();
+  const isClient = useIsClient();
+  const [businessDays] = useState(getUpcomingBusinessDays);
+  const days = isClient ? businessDays : [];
 
-  const [selectedDay, setSelectedDay] = useState(businessDays[0]?.label || "");
+  const [pickedDay, setSelectedDay] = useState("");
+  const selectedDay = pickedDay || days[0]?.label || "";
   const [selectedTime, setSelectedTime] = useState(TIME_SLOTS[0]);
   const [selectedTopic, setSelectedTopic] = useState(CONSULTATION_TOPICS[0].label);
 
@@ -57,42 +69,43 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [failedInquiry, setFailedInquiry] = useState<Inquiry | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError("");
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          website: businessName || "N/A",
-          projectType: `Discovery Call: ${selectedTopic}`,
-          message: `Requested Time: ${selectedDay} at ${selectedTime}\nConsultation Focus: ${selectedTopic}\nClient Notes: ${notes || "None provided"}`,
-        }),
-      });
+    const form = new FormData(e.currentTarget);
+    const tier = new URLSearchParams(window.location.search).get("tier");
+    const inquiry: Inquiry = {
+      name,
+      email,
+      subject: `[Valore] Discovery call request from ${name}`,
+      botcheck: form.get("botcheck") === "on",
+      fields: {
+        requested_time: `${selectedDay} at ${selectedTime}`,
+        consultation_focus: selectedTopic,
+        package_tier: tier || undefined,
+        business_or_website: businessName,
+        message: notes,
+      },
+    };
 
-      const data = await res.json();
-      if (data.success) {
-        const queryParams = new URLSearchParams({
-          name: name || "Partner",
-          date: selectedDay,
-          time: selectedTime,
-          topic: selectedTopic,
-          type: "consultation",
-        });
-        router.push(`/thank-you?${queryParams.toString()}`);
-      } else {
-        setError(data.message || "Failed to submit. Please try again.");
-      }
-    } catch {
-      setError("Network error. Please try again or email contact@valorewebdesign.com.");
-    } finally {
-      setLoading(false);
+    const result = await submitInquiry(inquiry);
+    setLoading(false);
+    if (result.ok) {
+      const queryParams = new URLSearchParams({
+        name: name || "Partner",
+        date: selectedDay,
+        time: selectedTime,
+        topic: selectedTopic,
+        type: "consultation",
+      });
+      router.push(`/thank-you?${queryParams.toString()}`);
+    } else {
+      setError(result.message);
+      setFailedInquiry(inquiry);
     }
   };
 
@@ -124,6 +137,8 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
         {/* Embedded Interactive Booking Terminal */}
         <div className="rounded-3xl border border-border p-6 sm:p-10 bg-card shadow-2xl">
           <form onSubmit={handleSubmit} className="grid gap-8 lg:grid-cols-12">
+            {/* Honeypot: hidden from people, bots tick it */}
+            <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             {/* Left Column: Interactive Slot Selection */}
             <div className="lg:col-span-5 flex flex-col gap-6 border-b lg:border-b-0 lg:border-r border-border pb-8 lg:pb-0 lg:pr-8">
               <div>
@@ -138,7 +153,11 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
 
               {/* Day selection pills */}
               <div className="grid grid-cols-5 gap-2">
-                {businessDays.map((day) => {
+                {days.length === 0 &&
+                  Array.from({ length: 5 }, (_, i) => (
+                    <div key={i} className="h-[58px] rounded-2xl border border-border bg-background" />
+                  ))}
+                {days.map((day) => {
                   const isSelected = selectedDay === day.label;
                   return (
                     <button
@@ -254,7 +273,7 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Alex Morgan"
-                      className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
+                      className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
                     />
                   </div>
 
@@ -269,7 +288,7 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@company.com"
-                        className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
                       />
                     </div>
                     <div>
@@ -281,7 +300,7 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                         value={businessName}
                         onChange={(e) => setBusinessName(e.target.value)}
                         placeholder="e.g. Acme Corp or current URL"
-                        className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -296,7 +315,7 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Tell us what manual bottlenecks eat up your team's time, why your current platform is falling short, or your target launch date..."
-                      className="w-full rounded-xl bg-background border border-border p-3 text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none resize-none transition-colors"
+                      className="w-full rounded-xl bg-background border border-border p-3 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none resize-none transition-colors"
                     />
                   </div>
                 </div>
@@ -323,10 +342,8 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                   </div>
                 </div>
 
-                {error && (
-                  <p className="text-xs text-red-500 font-sans text-center">
-                    {error}
-                  </p>
+                {error && failedInquiry && (
+                  <InquiryError message={error} mailto={inquiryMailto(failedInquiry)} />
                 )}
 
                 <button

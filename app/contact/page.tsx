@@ -1,12 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Clock, Sparkles, Send, Bot, Globe, ShieldCheck, ArrowRight } from "lucide-react";
+import { Mail, Clock, Sparkles, Send } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AnimatedSection from "@/components/AnimatedSection";
 import DiscoveryScheduler from "@/components/DiscoveryScheduler";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { submitInquiry, inquiryMailto, type Inquiry } from "@/lib/submitInquiry";
+import InquiryError from "@/components/InquiryError";
 
 const projectTypes = [
   { value: "full-ai-web", label: "Full Custom Web Build + AI Automation" },
@@ -25,39 +27,33 @@ export default function ContactPage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [failedInquiry, setFailedInquiry] = useState<Inquiry | null>(null);
 
-  useEffect(() => {
-    document.title = "Direct Consultation | Valore";
-  }, []);
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError("");
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          website: website || "N/A",
-          projectType: projectTypes.find((t) => t.value === projectType)?.label || "",
-          message,
-        }),
-      });
+    const form = new FormData(e.currentTarget);
+    const inquiry: Inquiry = {
+      name,
+      email,
+      subject: `[Valore] Project inquiry from ${name}`,
+      botcheck: form.get("botcheck") === "on",
+      fields: {
+        service_focus: projectTypes.find((t) => t.value === projectType)?.label,
+        business_or_website: website,
+        message,
+      },
+    };
 
-      const data = await res.json();
-      if (data.success) {
-        router.push(`/thank-you?name=${encodeURIComponent(name)}&type=quote`);
-      } else {
-        setError(data.message || "Something went wrong. Please try again.");
-      }
-    } catch {
-      setError("Something went wrong. Please try again or email contact@valorewebdesign.com.");
-    } finally {
-      setLoading(false);
+    const result = await submitInquiry(inquiry);
+    setLoading(false);
+    if (result.ok) {
+      router.push(`/thank-you?name=${encodeURIComponent(name)}&type=quote`);
+    } else {
+      setError(result.message);
+      setFailedInquiry(inquiry);
     }
   };
 
@@ -122,7 +118,7 @@ export default function ContactPage() {
                 viewport={{ once: true }}
               >
                 <div className="mb-6">
-                  <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-widest block mb-1">
+                  <span className="text-[10px] font-bold text-[#8A6A12] dark:text-[#D4AF37] uppercase tracking-widest block mb-1">
                     Written Specification
                   </span>
                   <h3 className="text-foreground font-bold text-base uppercase tracking-tight">
@@ -134,6 +130,8 @@ export default function ContactPage() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Honeypot: hidden from people, bots tick it */}
+                  <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                   <div>
                     <label
                       htmlFor="name"
@@ -148,7 +146,7 @@ export default function ContactPage() {
                       onChange={(e) => setName(e.target.value)}
                       required
                       placeholder="Alex Morgan"
-                      className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/30 focus:border-[#D4AF37] focus:outline-none transition-all text-xs"
+                      className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/30 focus:border-[#D4AF37] focus:outline-none transition-all text-base sm:text-xs"
                     />
                   </div>
 
@@ -167,7 +165,7 @@ export default function ContactPage() {
                         onChange={(e) => setEmail(e.target.value)}
                         required
                         placeholder="alex@company.com"
-                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/30 focus:border-[#D4AF37] focus:outline-none transition-all text-xs"
+                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/30 focus:border-[#D4AF37] focus:outline-none transition-all text-base sm:text-xs"
                       />
                     </div>
                     <div>
@@ -183,7 +181,7 @@ export default function ContactPage() {
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
                         placeholder="Company or Current URL"
-                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/30 focus:border-[#D4AF37] focus:outline-none transition-all text-xs"
+                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/30 focus:border-[#D4AF37] focus:outline-none transition-all text-base sm:text-xs"
                       />
                     </div>
                   </div>
@@ -199,7 +197,7 @@ export default function ContactPage() {
                       id="projectType"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground focus:border-[#D4AF37] focus:outline-none transition-all text-xs cursor-pointer"
+                      className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground focus:border-[#D4AF37] focus:outline-none transition-all text-base sm:text-xs cursor-pointer"
                     >
                       {projectTypes.map((opt) => (
                         <option key={opt.value} value={opt.value} className="bg-card text-foreground">
@@ -223,25 +221,23 @@ export default function ContactPage() {
                       required
                       rows={4}
                       placeholder="Outline what manual bottlenecks consume your time, why your current site isn't converting, or what AI capabilities you want to integrate..."
-                      className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/30 focus:border-[#D4AF37] focus:outline-none resize-none transition-all text-xs leading-relaxed"
+                      className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/30 focus:border-[#D4AF37] focus:outline-none resize-none transition-all text-base sm:text-xs leading-relaxed"
                     />
                   </div>
 
-                  {error && (
-                    <p className="text-red-400 text-center text-xs">
-                      {error}
-                    </p>
+                  {error && failedInquiry && (
+                    <InquiryError message={error} mailto={inquiryMailto(failedInquiry)} />
                   )}
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full rounded-full bg-[#D4AF37] text-black font-bold text-xs uppercase tracking-widest py-3.5 hover:bg-white transition-all shadow-lg shadow-[#D4AF37]/10 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full rounded-full bg-[#D4AF37] text-black font-bold text-xs uppercase tracking-widest py-3.5 hover:opacity-90 transition-all shadow-lg shadow-[#D4AF37]/10 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
-                    {loading ? "Processing..." : (
+                    {loading ? "Sending..." : (
                       <>
-                        <Send className="h-3.5 w-3.5" />
-                        Request Custom Spec (24h Turnaround)
+                        <Send className="h-3.5 w-3.5 shrink-0" />
+                        Request Custom Spec
                       </>
                     )}
                   </button>
@@ -270,7 +266,7 @@ export default function ContactPage() {
                     <Mail className="h-4 w-4 text-[#D4AF37]" />
                     <div>
                       <span className="text-[10px] text-muted-foreground uppercase font-bold block">Email</span>
-                      <a href="mailto:contact@valorewebdesign.com" className="text-xs font-mono text-foreground hover:text-[#D4AF37]">
+                      <a href="mailto:contact@valorewebdesign.com" className="text-xs font-mono text-foreground hover:text-[#8A6A12] dark:hover:text-[#D4AF37]">
                         contact@valorewebdesign.com
                       </a>
                     </div>

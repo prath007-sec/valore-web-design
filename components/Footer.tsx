@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import RollingText from "./ui/RollingText";
+import PixelWordmark from "./ui/PixelWordmark";
 
 // Footer "E": option A's big call to action over option D's oversized wordmark
 // (design canvas: Valore footer options).
@@ -83,13 +84,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Oversized wordmark, cropped by the page bottom */}
-        <div
-          aria-hidden="true"
-          className="mt-6 pb-[0.04em] select-none whitespace-nowrap font-sans text-[clamp(4rem,20vw,18.5rem)] font-black leading-[0.78] tracking-[-0.06em] text-foreground/[0.07] sm:-ml-[0.04em]"
-        >
-          VALORE<span className="text-[#D4AF37]">.</span>
-        </div>
+        {/* Oversized pixel wordmark: R, E and the dot float off the baseline */}
+        <PixelWordmark className="mt-10 pb-8 sm:pb-12" />
       </div>
     </footer>
   );

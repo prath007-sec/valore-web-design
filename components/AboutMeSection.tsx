@@ -86,7 +86,7 @@ export default function AboutMeSection() {
                   className="p-5 rounded-2xl bg-card border border-border hover:border-foreground/30 transition-all shadow-sm"
                 >
                   <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground block mb-2">
-                    {item.num} // PRINCIPLE
+                    {item.num} {"//"} PRINCIPLE
                   </span>
                   <h4 className="font-sans font-bold text-xs uppercase tracking-wider text-foreground mb-1.5">
                     {item.title}

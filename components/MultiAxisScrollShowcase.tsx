@@ -44,7 +44,7 @@ const projects: ProjectItem[] = [
     name: "LÜM Studio",
     businessType: "Minimalist E-Commerce",
     location: "St. Louis, MO",
-    description: "Clean Stripe checkout rails and sub-second catalog transitions engineered for zero cart abandonment.",
+    description: "Clean Stripe checkout rails and sub-second catalog transitions built to keep checkout quick and simple.",
     url: "https://lumstudio.netlify.app/",
     image: "/work/lum-studio.png",
     ctaText: "Visit Live Site",
@@ -64,12 +64,14 @@ const projects: ProjectItem[] = [
     name: "Harbor & Hearth",
     businessType: "Real Estate Infrastructure",
     location: "Ann Arbor, MI",
-    description: "Dynamic property filtering engine and automated lead routing designed to cut inquiry friction by 65%.",
+    description: "Dynamic property filtering engine and automated lead routing so tenants can find a unit and inquire in a few taps.",
     url: "https://harbor-hearth.vercel.app/",
     image: "/work/harbor-hearth.png",
     ctaText: "Visit Live Site",
   },
 ];
+
+const totalLabel = String(projects.length).padStart(2, "0");
 
 export default function MultiAxisScrollShowcase() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -114,13 +116,11 @@ export default function MultiAxisScrollShowcase() {
   // Step 1 & 2: Pure horizontal slide across from right to left
   const smoothX = useTransform(smoothProgress, [0, 1], [0, -maxDistance]);
 
-  // Update clean 1 / 4 counter based on scroll position
+  // Update the card counter based on scroll position
   useEffect(() => {
     return scrollYProgress.on("change", (latest) => {
-      if (latest < 0.28) setActiveCardIndex(1);
-      else if (latest < 0.58) setActiveCardIndex(2);
-      else if (latest < 0.88) setActiveCardIndex(3);
-      else setActiveCardIndex(4);
+      const index = Math.round(latest * (projects.length - 1)) + 1;
+      setActiveCardIndex(Math.max(1, Math.min(projects.length, index)));
     });
   }, [scrollYProgress]);
 
@@ -142,7 +142,7 @@ export default function MultiAxisScrollShowcase() {
       >
         {/* Pinned Sticky Viewport: locks screen in place while cards glide */}
         <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-12 px-8 lg:px-14 select-none">
-          {/* Header Row: Clean, Uncluttered Title + Minimal 1 / 4 Progress */}
+          {/* Header Row: Clean, Uncluttered Title + Minimal Progress */}
           <div className="mx-auto w-full max-w-7xl flex items-end justify-between pb-6 border-b border-border z-20">
             <div>
               <span className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase block mb-2">
@@ -156,12 +156,12 @@ export default function MultiAxisScrollShowcase() {
             {/* Clean Progress Tracker (replaces complex telemetry) */}
             <div className="flex items-center gap-4">
               <span className="font-mono text-xs font-semibold tracking-wider text-foreground">
-                0{activeCardIndex} / 04
+                0{activeCardIndex} / {totalLabel}
               </span>
               <div className="w-28 h-1 bg-border rounded-full overflow-hidden">
                 <motion.div
                   className="h-full bg-foreground rounded-full transition-all duration-300"
-                  style={{ width: `${(activeCardIndex / 4) * 100}%` }}
+                  style={{ width: `${(activeCardIndex / projects.length) * 100}%` }}
                 />
               </div>
             </div>
@@ -244,7 +244,7 @@ export default function MultiAxisScrollShowcase() {
 
             <Link
               href="/work"
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase text-foreground hover:opacity-80 transition-opacity font-semibold"
+              className="inline-flex items-center min-h-10 gap-1.5 font-mono text-[11px] tracking-wider uppercase text-foreground hover:opacity-80 transition-opacity font-semibold"
             >
               <RollingText duplicateClassName="text-foreground">View Full Commission Archive</RollingText>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -265,7 +265,7 @@ export default function MultiAxisScrollShowcase() {
             </h2>
           </div>
           <span className="font-mono text-xs font-semibold text-muted-foreground">
-            0{activeMobileIndex + 1} / 04
+            0{activeMobileIndex + 1} / {totalLabel}
           </span>
         </div>
 
@@ -348,7 +348,7 @@ export default function MultiAxisScrollShowcase() {
         <div className="mt-6 text-center">
           <Link
             href="/work"
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-wider uppercase text-foreground"
+            className="inline-flex items-center min-h-10 gap-1.5 font-mono text-[10px] tracking-wider uppercase text-foreground"
           >
             <span>View Full Commission Archive</span>
             <ArrowUpRight className="h-3 w-3" />

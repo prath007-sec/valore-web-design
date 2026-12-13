@@ -31,10 +31,12 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
-  useEffect(() => {
+  // Close mobile menu on route change (including browser back/forward)
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
     setIsMobileMenuOpen(false);
-  }, [pathname]);
+  }
 
   // Prevent background scroll when mobile menu is open
   useEffect(() => {
@@ -60,11 +62,11 @@ export default function Navbar() {
             href="/"
             className="group flex items-center transition-opacity duration-300 hover:opacity-80"
           >
-            <ValoreLogo size="sm" />
+            <ValoreLogo size="sm" taglineClassName="hidden md:block lg:hidden xl:block" />
           </Link>
 
           {/* Desktop Navigation Links with Kinetic Rolling Hover */}
-          <div className="flex items-center gap-6 sm:gap-8">
+          <div className="flex items-center gap-3 sm:gap-8">
             <ul className="hidden lg:flex items-center gap-7">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
@@ -90,7 +92,7 @@ export default function Navbar() {
             {/* Theme Toggle Button */}
             <button
               onClick={toggleTheme}
-              className="flex items-center justify-center p-2 rounded-full transition-colors text-muted-foreground hover:text-foreground hover:bg-muted"
+              className="flex items-center justify-center min-h-11 min-w-11 lg:min-h-0 lg:min-w-0 p-2 rounded-full transition-colors text-muted-foreground hover:text-foreground hover:bg-muted"
               aria-label="Toggle theme"
             >
               {theme === "dark" ? (
@@ -101,20 +103,22 @@ export default function Navbar() {
             </button>
 
             {/* Apple-style Initiate Project CTA */}
-            <a
+            <Link
               href="/#book-discovery"
               className="group hidden sm:inline-flex items-center rounded-full bg-foreground text-background px-5 py-2 text-[11px] font-mono tracking-[0.18em] uppercase transition-all duration-300 hover:opacity-90 shadow-md active:scale-[0.96]"
             >
               <RollingText duplicateClassName="text-background">
                 Initiate Project
               </RollingText>
-            </a>
+            </Link>
 
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="flex lg:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
+              className="flex lg:hidden items-center justify-center min-h-11 min-w-11 p-2 text-muted-foreground hover:text-foreground transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -126,6 +130,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -151,13 +156,13 @@ export default function Navbar() {
               </ul>
 
               <div className="space-y-3 pt-2">
-                <a
+                <Link
                   href="/#book-discovery"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="w-full inline-flex items-center justify-center rounded-full bg-foreground text-background font-mono text-xs tracking-wider uppercase py-4 px-6 active:scale-[0.96] shadow-xl"
                 >
                   Initiate Project Spec
-                </a>
+                </Link>
 
                 <Link
                   href="/contact"

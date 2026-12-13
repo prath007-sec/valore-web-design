@@ -1,11 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Check, ArrowUpRight, Globe, Layers, ShieldCheck } from "lucide-react";
 import MaskedText from "./ui/MaskedText";
 import RollingText from "./ui/RollingText";
 
 export default function PricingQuoteSection() {
+  // Rendered on both "/" and "/pricing", which each contain #book-discovery.
+  const pathname = usePathname();
   const tiers = [
     {
       title: "Rapid Web Commission",
@@ -175,8 +179,8 @@ export default function PricingQuoteSection() {
 
                 {/* Tier CTA with Instant Active Response */}
                 <div className="mt-10 pt-6 border-t border-border">
-                  <a
-                    href={`#book-discovery?tier=${encodeURIComponent(tier.focusParam)}`}
+                  <Link
+                    href={`${pathname}?tier=${encodeURIComponent(tier.focusParam)}#book-discovery`}
                     className={`group/btn relative w-full inline-flex items-center justify-center gap-2 rounded-full py-3.5 px-6 font-mono text-[11px] tracking-wider uppercase transition-all duration-200 active:scale-[0.97] ${
                       tier.highlighted
                         ? "bg-foreground text-background font-bold hover:opacity-90 shadow-md"
@@ -187,7 +191,7 @@ export default function PricingQuoteSection() {
                       {tier.ctaText}
                     </RollingText>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                  </a>
+                  </Link>
                 </div>
               </motion.div>
             );

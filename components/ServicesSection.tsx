@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Cpu, Layers, Layout, ShieldCheck, Terminal, Zap } from "lucide-react";
+import { ArrowUpRight, Cpu, Layout, Terminal } from "lucide-react";
 import Link from "next/link";
 import MaskedText from "./ui/MaskedText";
 import RollingText from "./ui/RollingText";
@@ -37,7 +37,7 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="bg-background text-foreground border-b border-border relative overflow-hidden py-28 sm:py-36 transition-colors duration-300">
+    <section className="bg-background text-foreground border-b border-border relative overflow-hidden py-28 sm:py-36 transition-colors duration-300">
       <div className="mx-auto max-w-[1140px] px-6 relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-20 sm:mb-24">

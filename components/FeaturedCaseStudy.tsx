@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ExternalLink, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ExternalLink, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import MaskedText from "./ui/MaskedText";
 import RollingText from "./ui/RollingText";
@@ -190,7 +190,7 @@ export default function FeaturedCaseStudy() {
                     <button
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`px-4 py-1.5 rounded-full text-[11px] font-mono tracking-wider uppercase transition-all ${
+                      className={`min-h-10 sm:min-h-0 px-4 py-1.5 rounded-full text-[11px] font-mono tracking-wider uppercase transition-all ${
                         activeTab === tab
                           ? "bg-foreground text-background font-semibold shadow-sm"
                           : "text-muted-foreground hover:text-foreground"
@@ -218,12 +218,12 @@ export default function FeaturedCaseStudy() {
               </div>
 
               {/* Bottom Actions */}
-              <div className="mt-8 pt-6 border-t border-border flex items-center justify-between">
+              <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-2 sm:gap-4">
                 <a
                   href={caseStudyData.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase text-foreground hover:opacity-80 transition-colors"
+                  className="group inline-flex items-center min-h-10 sm:min-h-0 gap-1.5 font-mono text-[11px] tracking-wider uppercase text-foreground hover:opacity-80 transition-colors"
                 >
                   <RollingText duplicateClassName="text-foreground">Explore Live Site</RollingText>
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -231,7 +231,7 @@ export default function FeaturedCaseStudy() {
 
                 <a
                   href="#book-discovery"
-                  className="font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex items-center min-h-10 sm:min-h-0 font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Request Similar Architecture &rarr;
                 </a>

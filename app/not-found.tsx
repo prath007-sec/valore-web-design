@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Compass, ArrowLeft } from "lucide-react";
 import ValoreLogo from "@/components/ui/ValoreLogo";
-import RollingText from "@/components/ui/RollingText";
 import ScrambleText from "@/components/ui/ScrambleText";
 
 export default function NotFound() {
@@ -15,7 +14,7 @@ export default function NotFound() {
     { label: "Flagship Homepage", href: "/", desc: "Core studio overview & capabilities" },
     { label: "Selected Commissions", href: "/work", desc: "Live production portfolio & case studies" },
     { label: "Investment & Scopes", href: "/pricing", desc: "Milestone pricing specifications" },
-    { label: "Architectural Process", href: "/process", desc: "Our 4-stage engineering delivery" },
+    { label: "Architectural Process", href: "/process", desc: "Our 5-stage engineering delivery" },
     { label: "Direct Consultation", href: "/contact", desc: "Initiate custom architecture inquiry" },
   ];
 

@@ -34,12 +34,12 @@ export default function Footer() {
             <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-5">
               Index
             </p>
-            <ul className="space-y-3 font-mono text-[11px] tracking-wider uppercase text-muted-foreground">
+            <ul className="space-y-1 sm:space-y-3 font-mono text-[11px] tracking-wider uppercase text-muted-foreground">
               {navItems.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="group hover:text-foreground transition-colors duration-200 block py-0.5"
+                    className="group hover:text-foreground transition-colors duration-200 flex items-center min-h-8 sm:min-h-0 py-0.5"
                   >
                     <RollingText duplicateClassName="text-foreground">
                       {item.label}
@@ -61,19 +61,19 @@ export default function Footer() {
               </p>
               <a
                 href="mailto:contact@valorewebdesign.com"
-                className="font-mono text-xs text-foreground hover:opacity-80 transition-opacity block mb-6 font-semibold"
+                className="font-mono text-xs text-foreground hover:opacity-80 transition-opacity flex items-center min-h-8 sm:min-h-0 mb-6 font-semibold"
               >
                 contact@valorewebdesign.com
               </a>
             </div>
 
-            <a
-              href="#book-discovery"
+            <Link
+              href="/#book-discovery"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-foreground text-background font-mono text-[11px] tracking-wider uppercase px-6 py-3.5 hover:opacity-90 transition-all shadow-md active:scale-[0.97] w-fit"
             >
               <RollingText duplicateClassName="text-background">Initiate Project Spec</RollingText>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -83,15 +83,15 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Studio Valore. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-foreground transition-colors">
+            <Link href="/privacy" className="inline-flex items-center min-h-8 sm:min-h-0 hover:text-foreground transition-colors">
               Privacy Policy
             </Link>
             <span>&middot;</span>
-            <Link href="/terms" className="hover:text-foreground transition-colors">
+            <Link href="/terms" className="inline-flex items-center min-h-8 sm:min-h-0 hover:text-foreground transition-colors">
               Terms of Service
             </Link>
             <span>&middot;</span>
-            <Link href="/contact" className="hover:text-foreground transition-colors">
+            <Link href="/contact" className="inline-flex items-center min-h-8 sm:min-h-0 hover:text-foreground transition-colors">
               Direct Contact
             </Link>
           </div>

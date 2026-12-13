@@ -4,10 +4,9 @@ import { motion } from "framer-motion";
 import AnimatedSection from "@/components/AnimatedSection";
 import PricingQuoteSection from "@/components/PricingQuoteSection";
 import DiscoveryScheduler from "@/components/DiscoveryScheduler";
-import { ChevronDown, MessageCircle, ArrowRight, Mail, Sparkles, Clock, CheckCircle2 } from "lucide-react";
+import { ChevronDown, Sparkles, Clock } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 const faqs = [
   {
@@ -81,10 +80,6 @@ function FaqItem({ question, answer, index }: { question: string; answer: string
 }
 
 export default function PricingPage() {
-  useEffect(() => {
-    document.title = "Investment & Scopes | Valore";
-  }, []);
-
   return (
     <>
       {/* Hero */}

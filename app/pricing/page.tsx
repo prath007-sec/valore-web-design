@@ -12,7 +12,7 @@ const faqs = [
   {
     question: "Are the prices fixed?",
     answer:
-      "Yes. A Rapid Web Commission is $1,497, a Flagship Digital Platform is $2,497 and a Switch & Own move is $1,997. The care plan is $99 a month and the Growth plan $349 a month, month to month. If your project needs something outside a package, such as a custom AI chatbot or extra integrations, you get a written fixed quote before any work starts.",
+      "Yes. A Starter Site is $1,497, a Growth Site is $2,497 and a Switch & Own move is $1,997. The care plan is $99 a month and the Growth plan $349 a month, month to month. If your project needs something outside a package, such as a custom AI chatbot or extra integrations, you get a written fixed quote before any work starts.",
   },
   {
     question: "What specific bottlenecks does your AI consulting solve?",
@@ -22,7 +22,7 @@ const faqs = [
   {
     question: "How long does a typical custom build take?",
     answer:
-      "A Rapid Web Commission is delivered in 1 to 2 weeks. A Flagship Digital Platform, including AI chatbot and automation work, typically takes 2 to 3 weeks. Ongoing AI retainers are flexible monthly partnerships with zero long-term lock-in.",
+      "A Starter Site goes live in 1 to 2 weeks. A Growth Site, with booking, payments or AI chat, takes 2 to 3 weeks. Care plans are month to month with no contract.",
   },
   {
     question: "Do I retain full legal ownership of the code and AI assets?",

@@ -10,68 +10,66 @@ import RollingText from "./ui/RollingText";
 export default function PricingQuoteSection() {
   // Rendered on both "/" and "/pricing", which each contain #book-discovery.
   const pathname = usePathname();
+  // Prices and contents follow the Stand Out Plan pricing ladder (Obsidian, Step 4b).
   const tiers = [
     {
-      title: "Rapid Web Commission",
-      tagline: "Essential Custom Production",
-      description: "A pristine, handcrafted web architecture engineered to replace outdated sites and establish commanding market credibility.",
-      icon: Globe,
+      title: "Starter Site",
+      tagline: "For getting found",
+      description: "A fast, custom website that makes your business look established and easy to contact.",
       price: "$1,497",
-      priceNote: "one-time · 1–5 pages",
-      timeline: "Delivery in 1–2 Weeks",
+      priceNote: "one-time",
+      icon: Globe,
+      timeline: "Live in 1–2 weeks",
       specs: [
-        "100% custom responsive architecture (Zero templates)",
-        "Sub-80ms global TTFB & 100/100 Core Web Vitals",
-        "Mobile-first conversion funnel & typography system",
-        "JSON-LD structured schema & local SEO mapping",
-        "Secure inquiry routing & automated lead dispatch",
-        "Full Git repository & intellectual property ownership",
+        "1–5 custom pages, designed for your business",
+        "Built for phones first, with tap-to-call",
+        "Local search setup so nearby customers find you",
+        "Contact form that emails you every lead",
+        "You own the site, the code and the domain",
       ],
       highlighted: false,
-      ctaText: "Request Scope Spec",
-      focusParam: "Rapid Web Commission",
+      ctaText: "Start a Starter Site",
+      focusParam: "Starter Site",
     },
     {
-      title: "Flagship Digital Platform",
-      tagline: "Custom Architecture + Payment Rails",
-      description: "Our comprehensive digital system. Hand-coded Next.js web application paired with Stripe checkout pipelines and automated backend workflows.",
-      icon: Layers,
+      title: "Growth Site",
+      tagline: "For getting booked",
+      description: "Everything in Starter, plus the tools that turn visitors into booked appointments and sales.",
       price: "$2,497",
-      priceNote: "one-time · bookings, payments & automation",
-      timeline: "Delivery in 2–3 Weeks",
+      priceNote: "one-time",
+      icon: Layers,
+      timeline: "Live in 2–3 weeks",
       specs: [
-        "Everything in Rapid Web Commission",
-        "Custom design tokens & kinetic micro-interactions",
-        "Stripe payment checkout & automated customer receipts",
-        "Automated lead synchronization to CRM, Slack & Email",
-        "Interactive customer onboarding & scheduling flow",
-        "Comprehensive technical SEO & OpenGraph card engine",
-        "Direct 1:1 architectural consultation with Pratham",
+        "Everything in Starter Site",
+        "Online booking or Stripe payments",
+        "A page for each service you offer",
+        "Automatic review requests after each visit",
+        "Instant text alerts when a new lead comes in",
+        "Optional AI chat to answer questions 24/7",
       ],
       highlighted: true,
-      badge: "Flagship Practice",
-      ctaText: "Initiate Flagship Spec",
-      focusParam: "Flagship Digital Platform",
+      badge: "Most Popular",
+      ctaText: "Start a Growth Site",
+      focusParam: "Growth Site",
     },
     {
-      title: "Studio Retainer & SLA",
-      tagline: "Continuous Engineering & Systems Advisory",
-      description: "A dedicated monthly engineering partnership keeping your web platform blazing fast and evolving your digital infrastructure continuously.",
-      icon: ShieldCheck,
+      title: "Care Plan",
+      tagline: "For staying fast",
+      description: "We host, update and look after your site every month, so it never falls behind.",
       price: "$99/mo",
-      priceNote: "Care plan · Growth plan $349/mo",
-      timeline: "Month-to-Month, No Contract",
+      priceNote: "month to month",
+      icon: ShieldCheck,
+      timeline: "No contract",
       specs: [
-        "Continuous performance audits & Core Web Vitals maintenance",
-        "Architecting new backend workflows as business expands",
-        "24/7 uptime, SSL security & automated edge backups",
-        "Bi-weekly strategic product sessions with Pratham",
-        "Priority emergency response & same-day hotfixes",
-        "Flexible month-to-month commitment; zero lock-in",
+        "Hosting and SSL included",
+        "Updates and fixes, usually within a day",
+        "Monthly speed and uptime checks",
+        "Small text and photo changes included",
+        "Growth plan, $349/mo: adds local search work, Google posts and a monthly report",
       ],
       highlighted: false,
-      ctaText: "Discuss Studio Retainer",
-      focusParam: "Studio Retainer & SLA",
+      ctaText: "Ask About Care",
+      focusParam: "Care Plan",
     },
   ];
 
@@ -88,15 +86,14 @@ export default function PricingQuoteSection() {
             className="mb-4"
           >
             <span className="font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
-              Commission Models &bull; Transparent Scope
+              Pricing
             </span>
           </motion.div>
 
           <MaskedText
             as="h2"
             text={[
-              "CUSTOM ARCHITECTURE.",
-              "PREDICTABLE VALUE."
+              "SIMPLE, FIXED PRICES."
             ]}
             className="text-foreground font-sans font-bold leading-[1.05] tracking-[-0.03em] uppercase text-center"
             lineClassName="text-[clamp(2.2rem,5vw,3.75rem)] text-foreground"
@@ -177,7 +174,7 @@ export default function PricingQuoteSection() {
                   {/* Feature specs */}
                   <div className="space-y-3 pt-6 border-t border-border">
                     <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-                      Included Capabilities
+                      What you get
                     </span>
                     <ul className="space-y-2.5">
                       {tier.specs.map((spec, sIdx) => (

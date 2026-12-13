@@ -106,7 +106,7 @@ export default function WebsiteCostGuide() {
                 className="text-muted-foreground transition-colors duration-300 mb-4 font-sans text-xs leading-relaxed"
               >
                 Here&apos;s what small businesses around Springfield, MO were
-                quoted in late 2026, from each provider&apos;s published prices:
+                seeing in late 2026, based on providers&apos; published prices and third-party estimates:
               </p>
               <ul className="space-y-2 mb-6">
                 {[

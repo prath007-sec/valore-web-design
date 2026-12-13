@@ -51,7 +51,7 @@ export default function PrivacyPage() {
                 Studio Valore enforces strict data minimization principles. We collect <strong>only the information strictly necessary</strong> to deliver custom architectural proposals, answer technical inquiries, or provide contracted services.
               </p>
               <ul className="list-disc list-inside space-y-1 text-xs text-muted-foreground/90 pl-1">
-                <li>Direct contact submissions: Your name, business email address, requested technical scope, and project brief.</li>
+                <li>Direct contact submissions: Your name, business email address, requested technical scope, and project brief. Form submissions are delivered to our inbox by Web3Forms, a form-to-email service, and are not stored on this website.</li>
                 <li>Commercial transactions: Encrypted payments processed directly through Stripe API rails. We do not store or process raw credit card numbers.</li>
                 <li>Zero invasive telemetry: We do not log behavioral tracking cookies, cross-site pixels, or biometric data.</li>
               </ul>

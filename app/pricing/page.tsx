@@ -22,7 +22,7 @@ const faqs = [
   {
     question: "How long does a typical custom build take?",
     answer:
-      "Rapid Web Launch deployments deliver in approximately 1 week. Full Growth Platforms integrated with 24/7 AI chatbots typically deliver in 1 to 2 weeks. Ongoing AI retainers are flexible monthly partnerships with zero long-term lock-in.",
+      "A Rapid Web Commission is delivered in 1 to 2 weeks. A Flagship Digital Platform, including AI chatbot and automation work, typically takes 2 to 3 weeks. Ongoing AI retainers are flexible monthly partnerships with zero long-term lock-in.",
   },
   {
     question: "Do I retain full legal ownership of the code and AI assets?",

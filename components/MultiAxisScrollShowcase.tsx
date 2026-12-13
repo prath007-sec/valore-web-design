@@ -141,7 +141,7 @@ export default function MultiAxisScrollShowcase() {
         style={{ height: "290vh" }}
       >
         {/* Pinned Sticky Viewport: locks screen in place while cards glide */}
-        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-12 px-8 lg:px-14 select-none">
+        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-24 pb-12 px-8 lg:px-14 select-none">
           {/* Header Row: Clean, Uncluttered Title + Minimal Progress */}
           <div className="mx-auto w-full max-w-7xl flex items-end justify-between pb-6 border-b border-border z-20">
             <div>

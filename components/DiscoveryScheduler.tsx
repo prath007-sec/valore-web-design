@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { Suspense, useState, useSyncExternalStore } from "react";
 import { Calendar, Clock, Check, Sparkles, Bot, Globe, Zap, ArrowRight, Loader2, ShieldCheck } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { submitInquiry, inquiryMailto, type Inquiry } from "@/lib/submitInquiry";
 import InquiryError from "./InquiryError";
 
@@ -51,6 +51,18 @@ const CONSULTATION_TOPICS = [
   { id: "custom-web", label: "Custom High-Speed Website", icon: Globe },
   { id: "full-consulting", label: "Full AI Consulting & Web Build", icon: Sparkles },
 ];
+
+// Shows the package picked from a pricing card (?tier=...). Needs Suspense because
+// useSearchParams opts the subtree out of static prerendering.
+function SelectedTier() {
+  const tier = useSearchParams().get("tier");
+  if (!tier) return null;
+  return (
+    <p className="text-xs font-sans text-muted-foreground text-center">
+      Package: <span className="font-semibold text-foreground">{tier}</span>
+    </p>
+  );
+}
 
 export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: string }) {
   const router = useRouter();
@@ -264,12 +276,14 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
+                    <label htmlFor={`${id}-name`} className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
                       Your Full Name *
                     </label>
                     <input
+                      id={`${id}-name`}
                       type="text"
                       required
+                      autoComplete="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Alex Morgan"
@@ -279,12 +293,14 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
+                      <label htmlFor={`${id}-email`} className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
                         Work Email *
                       </label>
                       <input
+                        id={`${id}-email`}
                         type="email"
                         required
+                        autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@company.com"
@@ -292,10 +308,11 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
+                      <label htmlFor={`${id}-business`} className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
                         Business Name or Website
                       </label>
                       <input
+                        id={`${id}-business`}
                         type="text"
                         value={businessName}
                         onChange={(e) => setBusinessName(e.target.value)}
@@ -306,10 +323,11 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                   </div>
 
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
+                    <label htmlFor={`${id}-notes`} className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
                       What bottleneck or digital goal are you addressing? *
                     </label>
                     <textarea
+                      id={`${id}-notes`}
                       required
                       rows={3}
                       value={notes}
@@ -341,6 +359,10 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                     </span>
                   </div>
                 </div>
+
+                <Suspense fallback={null}>
+                  <SelectedTier />
+                </Suspense>
 
                 {error && failedInquiry && (
                   <InquiryError message={error} mailto={inquiryMailto(failedInquiry)} />

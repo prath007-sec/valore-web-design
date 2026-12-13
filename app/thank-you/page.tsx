@@ -75,7 +75,7 @@ function ThankYouContent() {
             transition={{ duration: 0.5, delay: 0.45 }}
           >
             <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-widest block mb-2">
-              Confirmed Session Details
+              Requested Session
             </span>
             <div className="space-y-2 text-xs">
               <div className="flex items-center gap-2 text-foreground font-semibold">
@@ -132,10 +132,12 @@ function ThankYouContent() {
               </span>
               <div>
                 <strong className="text-foreground font-semibold block">
-                  Pre-Call Bottleneck Analysis
+                  {isConsultation ? "Pre-Call Review" : "Project Review"}
                 </strong>
                 <span>
-                  Before we jump on the call, I will conduct an initial audit of your current digital footprint and identify 2–3 high-leverage AI automation opportunities.
+                  {isConsultation
+                    ? "Before the call, Pratham reviews your current website and notes 2–3 places where AI or automation could help."
+                    : "Pratham reviews your current website and goals and notes 2–3 places where AI or automation could help."}
                 </span>
               </div>
             </div>
@@ -149,7 +151,9 @@ function ThankYouContent() {
                   Tailored Strategic Scope
                 </strong>
                 <span>
-                  Following our consultation, you will receive a transparent, tailored scope with fixed milestones, zero surprise fees, and live staging timeline.
+                  {isConsultation
+                    ? "After the call, you get a clear written scope with fixed milestones, a fixed price and a timeline."
+                    : "You then get a clear written scope with fixed milestones, a fixed price and a timeline."}
                 </span>
               </div>
             </div>

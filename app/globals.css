@@ -446,3 +446,9 @@
   }
 }
 
+
+/* Light theme: the brand gold (#D4AF37) is about 2:1 on white, too faint for small
+   text. Use a darker gold for gold text and icons; dark theme keeps the original. */
+[data-theme="light"] .text-\[\#D4AF37\] {
+  color: #8a6a12;
+}

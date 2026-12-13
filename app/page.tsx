@@ -5,8 +5,7 @@ import ServicesSection from "@/components/ServicesSection";
 import AboutMeSection from "@/components/AboutMeSection";
 import PricingQuoteSection from "@/components/PricingQuoteSection";
 import DiscoveryScheduler from "@/components/DiscoveryScheduler";
-import FeaturedCaseStudy from "@/components/FeaturedCaseStudy";
-import MultiAxisScrollShowcase from "@/components/MultiAxisScrollShowcase";
+import ProjectShowcase from "@/components/ProjectShowcase";
 import AnimatedSection from "@/components/AnimatedSection";
 import MaskedText from "@/components/ui/MaskedText";
 
@@ -24,26 +23,20 @@ export default function Home() {
       {/* ─── HERO SECTION ─── */}
       <Hero />
 
-      {/* ─── CORE CAPABILITIES & CAPABILITY SPECIFICATIONS ─── */}
+      {/* ─── SELECTED WORK (stacked project cards) ─── */}
+      <ProjectShowcase />
+
+      {/* ─── SERVICES ─── */}
       <div id="services" className="scroll-mt-20">
         <ServicesSection />
       </div>
 
-      {/* ─── PORTFOLIO SHOWCASE: 2D MULTI-AXIS SPATIAL JOURNEY (HORIZONTAL THEN DOWN) ─── */}
-      <MultiAxisScrollShowcase />
-
-      {/* ─── FEATURED CLIENT CASE STUDY (KICK'S CHICKEN) ─── */}
-      <FeaturedCaseStudy />
-
-      {/* ─── ABOUT ME / FOUNDER DISCIPLINE ─── */}
+      {/* ─── ABOUT ─── */}
       <div id="about-me" className="scroll-mt-20">
         <AboutMeSection />
       </div>
 
-      {/* ─── DIRECT CALENDAR SCHEDULER & PROJECT SPEC ─── */}
-      <DiscoveryScheduler id="book-discovery" />
-
-      {/* ─── PRICING & SCOPE SPECIFICATIONS ─── */}
+      {/* ─── PRICING ─── */}
       <PricingQuoteSection />
 
       {/* ─── TESTIMONIALS (FOUNDER FEEDBACK) ─── */}
@@ -81,6 +74,9 @@ export default function Home() {
           </div>
         </section>
       </AnimatedSection>
+
+      {/* ─── BOOK A CALL ─── */}
+      <DiscoveryScheduler id="book-discovery" />
     </>
   );
 }

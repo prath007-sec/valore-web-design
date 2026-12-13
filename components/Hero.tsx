@@ -152,7 +152,7 @@ export default function Hero() {
             >
               <div className="pb-5 mb-5 border-b border-border">
                 <h2 className="font-sans font-bold text-xl uppercase tracking-tight text-foreground">
-                  Initiate Project Spec
+                  Start a Project
                 </h2>
                 <p className="text-sm text-muted-foreground font-sans mt-1">
                   You work directly with Pratham Verma. Reply within 24 hours.

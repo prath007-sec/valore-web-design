@@ -69,7 +69,7 @@ export default function BlogPage() {
       <section className="pt-32 pb-16 bg-background transition-colors duration-300">
         <div className="mx-auto max-w-[980px] px-6 text-center">
           <div className="mb-6 flex justify-center">
-            <Breadcrumbs items={[{ label: "Insights & Perspectives", href: "/blog" }]} />
+            <Breadcrumbs items={[{ label: "Blog", href: "/blog" }]} />
           </div>
 
           <motion.div

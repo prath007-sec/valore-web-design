@@ -86,7 +86,7 @@ export default function PricingPage() {
       <section className="pt-32 pb-12 bg-background transition-colors duration-300 relative">
         <div className="mx-auto max-w-[1000px] px-6 text-center">
           <div className="mb-6 flex justify-center">
-            <Breadcrumbs items={[{ label: "Investment & Scopes", href: "/pricing" }]} />
+            <Breadcrumbs items={[{ label: "Pricing", href: "/pricing" }]} />
           </div>
 
           <motion.div
@@ -97,7 +97,7 @@ export default function PricingPage() {
           >
             <div className="apple-badge">
               <Clock className="h-3.5 w-3.5 text-[#D4AF37]" />
-              Tailored Engagement Models
+              No contracts · You own your site
             </div>
           </motion.div>
 
@@ -111,7 +111,7 @@ export default function PricingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Tailored Scope. Zero Locked Surprises.
+            Simple, Fixed Prices.
           </motion.h1>
 
           <motion.p
@@ -120,13 +120,13 @@ export default function PricingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Choose a tailored engagement model below or schedule a 15-minute discovery call to receive a custom project scope tailored to your business.
+            Every price is published up front. Pick a package below, or book a free 15-minute call and we&apos;ll tell you which one fits.
           </motion.p>
         </div>
       </section>
 
       {/* Pricing Models Section */}
-      <PricingQuoteSection />
+      <PricingQuoteSection showHeader={false} />
 
       {/* FAQ Section */}
       <AnimatedSection>

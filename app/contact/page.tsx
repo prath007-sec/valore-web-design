@@ -63,7 +63,7 @@ export default function ContactPage() {
       <section className="pt-32 pb-14 bg-background transition-colors duration-300 relative">
         <div className="mx-auto max-w-[980px] px-6 text-center">
           <div className="mb-6 flex justify-center">
-            <Breadcrumbs items={[{ label: "Direct Consultation", href: "/contact" }]} />
+            <Breadcrumbs items={[{ label: "Contact", href: "/contact" }]} />
           </div>
 
           <motion.div
@@ -73,7 +73,7 @@ export default function ContactPage() {
           >
             <div className="apple-badge mb-4">
               <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
-              Start an Engagement
+              Reply within 24 hours
             </div>
           </motion.div>
 
@@ -87,7 +87,7 @@ export default function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Let&apos;s Solve Your Digital Bottleneck<span className="text-[#D4AF37]">.</span>
+            Let&apos;s Talk About Your Website<span className="text-[#D4AF37]">.</span>
           </motion.h1>
 
           <motion.p
@@ -96,7 +96,7 @@ export default function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Speak directly with Pratham Verma. Book a 15-minute discovery call below or submit your project requirements to receive a tailored project proposal.
+            Talk directly with Pratham Verma. Book a free 15-minute call below, or send a few details and get a written quote.
           </motion.p>
         </div>
       </section>

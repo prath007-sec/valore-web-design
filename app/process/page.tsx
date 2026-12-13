@@ -103,7 +103,7 @@ export default function ProcessPage() {
       <section className="pt-32 pb-16 bg-background text-foreground transition-colors duration-300 relative">
         <div className="mx-auto max-w-[980px] px-6 text-center">
           <div className="mb-6 flex justify-center">
-            <Breadcrumbs items={[{ label: "Delivery Architecture", href: "/process" }]} />
+            <Breadcrumbs items={[{ label: "Process", href: "/process" }]} />
           </div>
 
           <motion.div
@@ -129,7 +129,7 @@ export default function ProcessPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            How We Engineer Your System<span className="text-[#D4AF37]">.</span>
+            How a Project Works<span className="text-[#D4AF37]">.</span>
           </motion.h1>
 
           <motion.p

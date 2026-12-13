@@ -7,7 +7,7 @@ import { Check, ArrowUpRight, Globe, Layers, ShieldCheck } from "lucide-react";
 import MaskedText from "./ui/MaskedText";
 import RollingText from "./ui/RollingText";
 
-export default function PricingQuoteSection() {
+export default function PricingQuoteSection({ showHeader = true }: { showHeader?: boolean }) {
   // Rendered on both "/" and "/pricing", which each contain #book-discovery.
   const pathname = usePathname();
   // Prices and contents follow the Stand Out Plan pricing ladder (Obsidian, Step 4b).
@@ -74,9 +74,10 @@ export default function PricingQuoteSection() {
   ];
 
   return (
-    <section id="pricing" className="bg-background text-foreground border-b border-border relative overflow-hidden py-28 sm:py-36 transition-colors duration-300">
+    <section id="pricing" className={`bg-background text-foreground border-b border-border relative overflow-hidden ${showHeader ? "py-28 sm:py-36" : "pt-4 pb-24 sm:pb-32"} transition-colors duration-300`}>
       <div className="mx-auto max-w-[1140px] px-6 relative z-10">
-        {/* Header */}
+        {/* Header (hidden on /pricing, whose page hero already says it) */}
+        {showHeader && (
         <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -111,6 +112,7 @@ export default function PricingQuoteSection() {
             Fixed prices, published up front. No hidden fees, no long contracts, and you own your site and domain.
           </motion.p>
         </div>
+        )}
 
         {/* Tiers Grid */}
         <div className="grid gap-6 lg:grid-cols-3 items-stretch">

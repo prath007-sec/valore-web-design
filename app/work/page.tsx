@@ -150,18 +150,18 @@ export default function WorkPage() {
           >
             <div className="apple-badge mb-4">
               <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
-              Proven Case Studies
+              Recent Projects
             </div>
             <h1
               className="text-foreground font-sans font-bold uppercase tracking-tight"
               style={{ fontSize: "clamp(2.2rem, 5vw, 3.75rem)", lineHeight: "1.06" }}
             >
-              Deliverables & Case Studies<span className="text-[#D4AF37]">.</span>
+              Our Work<span className="text-[#D4AF37]">.</span>
             </h1>
             <p
               className="mx-auto mt-4 max-w-xl text-muted-foreground font-sans text-base leading-relaxed"
             >
-              Every project below is framed by the manual bottleneck the client faced, the specific web or AI solution engineered, and the measurable results achieved.
+              Each project below shows the problem the business had, what we built, and what changed.
             </p>
           </motion.div>
         </div>
@@ -310,7 +310,7 @@ export default function WorkPage() {
             Ready to solve your digital bottleneck?
           </h2>
           <p className="mx-auto mt-4 mb-8 max-w-md text-muted-foreground font-sans text-base leading-relaxed">
-            Partner directly with Pratham Verma. Book a 15-minute discovery call and receive a tailored project scope.
+            Work directly with Pratham Verma. Book a free 15-minute call and get a fixed price for your project.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

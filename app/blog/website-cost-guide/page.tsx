@@ -114,7 +114,7 @@ export default function WebsiteCostGuide() {
                   "Rented template sites from marketing vendors: often $0 down, then $100–$400 per month for as long as you stay",
                   "Small local studios: about $2,500–$6,000 for a custom site",
                   "Full-service agencies: $12,000–$18,000 and up",
-                  "Valore: custom sites from $1,497, optional care plan from $99 per month",
+                  "Valore: custom sites from $997, optional care plan from $79 per month",
                 ].map((item) => (
                   <li
                     key={item}

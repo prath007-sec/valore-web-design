@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const title = "Investment & Scopes";
 const description =
-  "Fixed, published prices: custom websites from $1,497, a $1,997 Switch & Own move, and care plans from $99/month. No contracts, and you own your site.";
+  "Custom websites from $997, Switch & Own moves from $1,497 and care plans from $79/month. Fixed written quote before work starts, no contracts, and you own your site.";
 
 export const metadata: Metadata = {
   title,

@@ -10,9 +10,9 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "Are the prices fixed?",
+    question: "How much does a website cost?",
     answer:
-      "Yes. A Starter Site is $1,497, a Growth Site is $2,497 and a Switch & Own move is $1,997. The care plan is $99 a month and the Growth plan $349 a month, month to month. If your project needs something outside a package, such as a custom AI chatbot or extra integrations, you get a written fixed quote before any work starts.",
+      "After a free 15-minute call you get a fixed, written quote before any work starts, and it doesn't change. Websites start at $997, a Switch & Own move at $1,497, and care plans at $79 a month, month to month. The final price depends on how many pages and features you need.",
   },
   {
     question: "What can AI actually do for my business?",
@@ -111,7 +111,7 @@ export default function PricingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Simple, Fixed Prices.
+            Clear Starting Prices.
           </motion.h1>
 
           <motion.p
@@ -120,13 +120,13 @@ export default function PricingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Every price is published up front. Pick a package below, or book a free 15-minute call and we&apos;ll tell you which one fits.
+            Starting prices are below. Book a free 15-minute call and you&apos;ll get a fixed quote for your project within 24 hours.
           </motion.p>
         </div>
       </section>
 
       {/* Pricing Models Section */}
-      <PricingQuoteSection showHeader={false} />
+      <PricingQuoteSection showHeader={false} showPrices />
 
       {/* FAQ Section */}
       <AnimatedSection>

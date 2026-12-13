@@ -7,7 +7,14 @@ import { Check, ArrowUpRight, Globe, Layers, ShieldCheck } from "lucide-react";
 import MaskedText from "./ui/MaskedText";
 import RollingText from "./ui/RollingText";
 
-export default function PricingQuoteSection({ showHeader = true }: { showHeader?: boolean }) {
+// Prices are "starting at" and only shown on /pricing; the homepage shows no numbers.
+export default function PricingQuoteSection({
+  showHeader = true,
+  showPrices = false,
+}: {
+  showHeader?: boolean;
+  showPrices?: boolean;
+}) {
   // Rendered on both "/" and "/pricing", which each contain #book-discovery.
   const pathname = usePathname();
   // Prices and contents follow the Stand Out Plan pricing ladder (Obsidian, Step 4b).
@@ -16,8 +23,8 @@ export default function PricingQuoteSection({ showHeader = true }: { showHeader?
       title: "Starter Site",
       tagline: "For getting found",
       description: "A fast, custom website that makes your business look established and easy to contact.",
-      price: "$1,497",
-      priceNote: "one-time",
+      price: "From $997",
+      priceNote: "one-time · fixed quote before we start",
       icon: Globe,
       timeline: "Live in 1–2 weeks",
       specs: [
@@ -35,8 +42,8 @@ export default function PricingQuoteSection({ showHeader = true }: { showHeader?
       title: "Growth Site",
       tagline: "For getting booked",
       description: "Everything in Starter, plus the tools that turn visitors into booked appointments and sales.",
-      price: "$2,497",
-      priceNote: "one-time",
+      price: "From $1,997",
+      priceNote: "one-time · fixed quote before we start",
       icon: Layers,
       timeline: "Live in 2–3 weeks",
       specs: [
@@ -56,8 +63,8 @@ export default function PricingQuoteSection({ showHeader = true }: { showHeader?
       title: "Care Plan",
       tagline: "For staying fast",
       description: "We host, update and look after your site every month, so it never falls behind.",
-      price: "$99/mo",
-      priceNote: "month to month",
+      price: "From $79/mo",
+      priceNote: "month to month · Growth plan from $299/mo",
       icon: ShieldCheck,
       timeline: "No contract",
       specs: [
@@ -65,7 +72,7 @@ export default function PricingQuoteSection({ showHeader = true }: { showHeader?
         "Updates and fixes, usually within a day",
         "Monthly speed and uptime checks",
         "Small text and photo changes included",
-        "Growth plan, $349/mo: adds local search work, Google posts and a monthly report",
+        "Growth plan option: adds local search work, Google posts and a monthly report",
       ],
       highlighted: false,
       ctaText: "Ask About Care",
@@ -109,7 +116,7 @@ export default function PricingQuoteSection({ showHeader = true }: { showHeader?
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.25 }}
           >
-            Fixed prices, published up front. No hidden fees, no long contracts, and you own your site and domain.
+            A fixed, written quote before any work starts. No hidden fees, no long contracts, and you own your site and domain.
           </motion.p>
         </div>
         )}
@@ -164,9 +171,9 @@ export default function PricingQuoteSection({ showHeader = true }: { showHeader?
 
                   <div className="mb-5">
                     <p className="font-sans font-bold text-4xl tracking-tight text-foreground">
-                      {tier.price}
+                      {showPrices ? tier.price : "Free quote"}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-1">{tier.priceNote}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{showPrices ? tier.priceNote : "Fixed price, within 24 hours"}</p>
                   </div>
 
                   <div className="inline-block font-mono text-[11px] tracking-wider uppercase text-foreground mb-8 py-1 px-3 rounded-full bg-muted border border-border">
@@ -214,11 +221,11 @@ export default function PricingQuoteSection({ showHeader = true }: { showHeader?
         <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-sans font-bold text-lg text-foreground uppercase tracking-tight">
-              Switch &amp; Own <span className="text-[#D4AF37]">$1,997</span>
+              Switch &amp; Own{showPrices && <span className="text-[#D4AF37]"> from $1,497</span>}
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1 max-w-2xl">
               Stuck on Wix, Squarespace or a rented template site? We rebuild it, move all your content and
-              set up redirects for a fixed price. Then the code and the domain are yours.
+              set up redirects for one fixed price. Then the code and the domain are yours.
             </p>
           </div>
           <Link

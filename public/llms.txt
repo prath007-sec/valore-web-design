@@ -29,10 +29,10 @@
 - **Harbor & Hearth** (Ann Arbor, MI): Real estate listing pipeline with dynamic property filtering and automated lead dispatch. Live: https://harbor-hearth.vercel.app/
 
 ## Milestone Investment Tiers
-- **Starter Site**: $1,497 one-time (1–5 custom pages, tap-to-call, local search setup), live in 1–2 weeks.
-- **Growth Site**: $2,497 one-time (online booking or Stripe payments, service pages, review requests, lead text alerts, optional AI chat), live in 2–3 weeks.
-- **Switch & Own**: $1,997 fixed (move off Wix, Squarespace or a rented template site; content, redirects, code and domain handed over).
-- **Care plan**: $99/month (hosting, updates, speed, fixes). **Growth plan**: $349/month (care plus local search, Google posts, monthly report). Month-to-month, no contracts.
+- **Starter Site**: from $997 one-time (1–5 custom pages, tap-to-call, local search setup), live in 1–2 weeks.
+- **Growth Site**: from $1,997 one-time (online booking or Stripe payments, service pages, review requests, lead text alerts, optional AI chat), live in 2–3 weeks.
+- **Switch & Own**: from $1,497 (move off Wix, Squarespace or a rented template site; content, redirects, code and domain handed over).
+- **Care plan**: from $79/month (hosting, updates, speed, fixes). **Growth plan**: from $299/month (care plus local search, Google posts, monthly report). Month-to-month, no contracts.
 
 ## Canonical Endpoints
 - Homepage: https://valorewebdesign.com

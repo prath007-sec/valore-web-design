@@ -323,7 +323,7 @@ export default function WorkPage() {
               href="/#pricing"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-foreground hover:border-[#D4AF37] transition-all"
             >
-              Review Engagement Models
+              See Pricing
             </Link>
           </div>
         </div>

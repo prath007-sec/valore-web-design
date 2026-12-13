@@ -212,7 +212,7 @@ export default function ContactPage() {
                       htmlFor="message"
                       className="text-muted-foreground block mb-1.5 font-bold text-[11px] uppercase tracking-wider"
                     >
-                      What manual bottleneck or goal are you tackling? <span className="text-[#D4AF37]">*</span>
+                      What do you need help with? <span className="text-[#D4AF37]">*</span>
                     </label>
                     <textarea
                       id="message"
@@ -220,7 +220,7 @@ export default function ContactPage() {
                       onChange={(e) => setMessage(e.target.value)}
                       required
                       rows={4}
-                      placeholder="Outline what manual bottlenecks consume your time, why your current site isn't converting, or what AI capabilities you want to integrate..."
+                      placeholder="For example: a new website, online booking, showing up on Google, or an AI chat for common questions..."
                       className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-foreground placeholder:text-muted-foreground/30 focus:border-[#D4AF37] focus:outline-none resize-none transition-all text-base sm:text-xs leading-relaxed"
                     />
                   </div>
@@ -254,7 +254,7 @@ export default function ContactPage() {
                     Direct Communication
                   </h4>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    No middle management or endless delays. You collaborate directly with the architect building your systems.
+                    No account managers or long waits. You work directly with the person building your site.
                   </p>
                 </div>
 
@@ -275,7 +275,7 @@ export default function ContactPage() {
 
                 <div className="apple-bento-card p-6 bg-card border border-white/[0.08]">
                   <h4 className="text-foreground font-bold text-xs uppercase tracking-wider mb-3">
-                    Every Engagement Includes:
+                    Every Project Includes:
                   </h4>
                   <ul className="space-y-2 text-xs text-muted-foreground">
                     <li className="flex items-center gap-2">

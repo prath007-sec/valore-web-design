@@ -15,7 +15,7 @@ const faqs = [
       "Yes. A Starter Site is $1,497, a Growth Site is $2,497 and a Switch & Own move is $1,997. The care plan is $99 a month and the Growth plan $349 a month, month to month. If your project needs something outside a package, such as a custom AI chatbot or extra integrations, you get a written fixed quote before any work starts.",
   },
   {
-    question: "What specific bottlenecks does your AI consulting solve?",
+    question: "What can AI actually do for my business?",
     answer:
       "We focus on high-impact automations: 24/7 AI customer chatbots to qualify leads while you sleep, automated lead routing to notify your team via SMS/Slack within 3 seconds, automated CRM data entry to eliminate spreadsheet chaos, and custom internal workflow tools saving 10 to 20 hours of manual labor every week.",
   },
@@ -37,7 +37,7 @@ const faqs = [
   {
     question: "What does the 15-minute discovery call entail?",
     answer:
-      "You will speak directly with Pratham Verma, lead AI consultant and architect. We examine your current digital presence, pinpoint your largest operational bottlenecks, and determine if an AI workflow or custom web architecture will generate measurable ROI for your business.",
+      "You talk directly with Pratham Verma. We look at your current website and how customers find and contact you, and tell you honestly whether a new site, booking, or AI tools would pay off for your business.",
   },
 ];
 
@@ -144,7 +144,7 @@ export default function PricingPage() {
                   lineHeight: "1.1",
                 }}
               >
-                Engagement F.A.Q.
+                Common Questions
               </h2>
               <p className="mx-auto mt-3 max-w-md text-muted-foreground font-sans text-sm">
                 Clear answers regarding our 24-hour turnaround, AI integrations, code ownership, and retainers.

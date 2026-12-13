@@ -26,7 +26,7 @@ const processSteps = [
     summary:
       "We jump on a live screen-share call with Pratham Verma where you are shown a tailored interactive mockup engineered for your business. We explain the UX architecture, why it converts better than traditional sites, and openly discuss scope and transparent pricing.",
     details: [
-      "1:1 Live screen-share consultation with lead architect Pratham Verma",
+      "A live screen-share call with Pratham Verma",
       "Interactive preliminary mockup presented specifically for your brand",
       "Detailed explanation of conversion funnels and why the architecture outperforms competitors",
       "Open, transparent discussion of project investment — zero hidden fees or surprise invoices",

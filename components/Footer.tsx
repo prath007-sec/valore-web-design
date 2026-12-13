@@ -86,7 +86,7 @@ export default function Footer() {
         {/* Oversized wordmark, cropped by the page bottom */}
         <div
           aria-hidden="true"
-          className="-mb-[0.07em] mt-6 select-none whitespace-nowrap font-sans text-[clamp(4rem,20vw,18.5rem)] font-black leading-[0.78] tracking-[-0.06em] text-foreground/[0.07] sm:-ml-[0.04em]"
+          className="mt-6 pb-[0.04em] select-none whitespace-nowrap font-sans text-[clamp(4rem,20vw,18.5rem)] font-black leading-[0.78] tracking-[-0.06em] text-foreground/[0.07] sm:-ml-[0.04em]"
         >
           VALORE<span className="text-[#D4AF37]">.</span>
         </div>

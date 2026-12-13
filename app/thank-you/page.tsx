@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Calendar, Clock, Sparkles, Mail, Bot, ExternalLink } from "lucide-react";
-import { useEffect, useState, Suspense } from "react";
+import { ArrowRight, CheckCircle2, Calendar, Clock, Sparkles, Bot, ExternalLink } from "lucide-react";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
 function ThankYouContent() {
@@ -13,10 +13,6 @@ function ThankYouContent() {
   const time = searchParams.get("time") || "";
   const topic = searchParams.get("topic") || "";
   const isConsultation = searchParams.get("type") === "consultation" || Boolean(date && time);
-
-  useEffect(() => {
-    document.title = "Specification Received | Valore";
-  }, []);
 
   return (
     <section className="min-h-screen flex items-center justify-center bg-background text-foreground pt-20 pb-16 px-6 relative overflow-hidden">
@@ -118,11 +114,14 @@ function ThankYouContent() {
               </span>
               <div>
                 <strong className="text-foreground font-semibold block">
-                  Calendar Invite & Direct Confirmation
+                  A Personal Reply Within 24 Hours
                 </strong>
                 <span>
-                  Check your inbox for a confirmation message from{" "}
-                  <strong className="text-foreground font-mono">contact@valorewebdesign.com</strong> with your Google Meet link.
+                  Pratham will email you from{" "}
+                  <strong className="text-foreground font-mono">contact@valorewebdesign.com</strong>{" "}
+                  {isConsultation
+                    ? "to confirm your time and send a meeting link."
+                    : "to go over your project and next steps."}
                 </span>
               </div>
             </div>

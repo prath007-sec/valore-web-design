@@ -3,9 +3,8 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ExternalLink, CheckCircle2, Globe, Sparkles, Zap, Utensils, ShoppingCart, Layers, Building, Music } from "lucide-react";
+import { ArrowRight, ExternalLink, CheckCircle2, Sparkles, Utensils, ShoppingCart, Layers, Building, Music } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { useEffect, useState } from "react";
 
 const projects = [
   {
@@ -72,7 +71,7 @@ const projects = [
     solution:
       "Developed a custom Next.js storefront with tailored typography, sub-second product page transitions, seamless cart state management, and direct Stripe checkout.",
     result:
-      "Mobile bounce rates decreased by 42% and customer cart completions doubled within 60 days of deployment.",
+      "A fast, focused storefront where product pages load in under a second and checkout takes a few taps, built to match the brand's minimalist design.",
     elements: [
       "Full e-commerce cart & Stripe checkout flow",
       "Newsletter capture with instant promo code delivery",
@@ -97,7 +96,7 @@ const projects = [
     solution:
       "Engineered an editorial-style digital showcase with bold grid layouts, interactive project filter categories, and a clean global office presence directory.",
     result:
-      "Inbound commercial project inquiries doubled in the first quarter, establishing Vanguard as modern digital leaders in their field.",
+      "An editorial portfolio that shows the firm's full range of work across cities and is simple to keep up to date.",
     elements: [
       "Dynamic service & portfolio showcase with detailed project briefs",
       "Multi-location corporate presence mapping",
@@ -121,7 +120,7 @@ const projects = [
     solution:
       "Constructed a dynamic listings catalog with instant search filters, unit specifications, and an interactive local rental market intelligence chart.",
     result:
-      "Tenant inquiries shifted from chaotic emails to organized online applications, saving the leasing office over 12 hours every week.",
+      "Tenants can browse available units and send an inquiry online, instead of waiting on PDF flyers or phone callbacks.",
     elements: [
       "Filterable property catalog with 15+ live units",
       "Interactive market intelligence and pricing charts",
@@ -134,10 +133,6 @@ const projects = [
 ];
 
 export default function WorkPage() {
-  useEffect(() => {
-    document.title = "Selected Works | Valore";
-  }, []);
-
   return (
     <>
       {/* Hero */}

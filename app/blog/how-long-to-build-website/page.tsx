@@ -5,14 +5,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AnimatedSection from "@/components/AnimatedSection";
-import { useEffect } from "react";
 
 export default function HowLongToBuildWebsite() {
-  useEffect(() => {
-    document.title = "How Long to Build a Custom Website? | Valore";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "A realistic timeline for custom website development. How long each phase takes, what affects delivery speed, and how to get your site launched faster.");
-  }, []);
-
   return (
     <>
       <section className="pt-32 pb-16 bg-background transition-colors duration-300">
@@ -30,7 +24,7 @@ export default function HowLongToBuildWebsite() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-flex items-center rounded-full bg-[#D4AF37]/8 border border-[#D4AF37]/20 text-[#D4AF37] px-3.5 py-1 text-[9px] font-bold uppercase tracking-wider mb-4">
+            <span className="inline-flex items-center rounded-full bg-[#D4AF37]/8 border border-[#D4AF37]/20 text-[#8A6A12] [[data-theme=dark]_&]:text-[#D4AF37] px-3.5 py-1 text-[9px] font-bold uppercase tracking-wider mb-4">
               Process
             </span>
             <h1

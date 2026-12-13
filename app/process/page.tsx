@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AnimatedSection from "@/components/AnimatedSection";
-import { useEffect } from "react";
 
 const processSteps = [
   {
@@ -98,10 +97,6 @@ const processSteps = [
 ];
 
 export default function ProcessPage() {
-  useEffect(() => {
-    document.title = "Engineering Process | Valore";
-  }, []);
-
   return (
     <>
       {/* Page Header */}

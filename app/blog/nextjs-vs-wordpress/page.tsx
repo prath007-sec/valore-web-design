@@ -5,14 +5,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AnimatedSection from "@/components/AnimatedSection";
-import { useEffect } from "react";
 
 export default function NextjsVsWordPress() {
-  useEffect(() => {
-    document.title = "Next.js vs. WordPress Comparison | Valore";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "Compare Next.js and WordPress for modern website development. Performance, SEO, security, and cost — find out which platform is right for your business.");
-  }, []);
-
   return (
     <>
       <section className="pt-32 pb-16 bg-background transition-colors duration-300">
@@ -30,7 +24,7 @@ export default function NextjsVsWordPress() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-flex items-center rounded-full bg-[#D4AF37]/8 border border-[#D4AF37]/20 text-[#D4AF37] px-3.5 py-1 text-[9px] font-bold uppercase tracking-wider mb-4">
+            <span className="inline-flex items-center rounded-full bg-[#D4AF37]/8 border border-[#D4AF37]/20 text-[#8A6A12] [[data-theme=dark]_&]:text-[#D4AF37] px-3.5 py-1 text-[9px] font-bold uppercase tracking-wider mb-4">
               Technology
             </span>
             <h1

@@ -2,14 +2,9 @@
 
 import { motion } from "framer-motion";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { useEffect } from "react";
 import { ShieldCheck, Lock, EyeOff, FileText } from "lucide-react";
 
 export default function PrivacyPage() {
-  useEffect(() => {
-    document.title = "Privacy Policy | Valore";
-  }, []);
-
   return (
     <>
       <section className="pt-32 pb-20 bg-background text-foreground transition-colors duration-300">

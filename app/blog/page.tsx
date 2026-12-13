@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AnimatedSection from "@/components/AnimatedSection";
-import { useEffect } from "react";
 
 const posts = [
   {
@@ -65,11 +64,6 @@ const posts = [
 ];
 
 export default function BlogPage() {
-  useEffect(() => {
-    document.title = "Insights & Strategy | Valore";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "Expert articles on custom digital systems, performance architecture, and business conversion strategies.");
-  }, []);
-
   return (
     <>
       <section className="pt-32 pb-16 bg-background transition-colors duration-300">
@@ -125,7 +119,7 @@ export default function BlogPage() {
                     transition={{ duration: 0.5, delay: i * 0.1 }}
                     viewport={{ once: true }}
                   >
-                    <span className="inline-flex items-center rounded-full bg-[#D4AF37]/8 border border-[#D4AF37]/20 text-[#D4AF37] px-3.5 py-1 text-[9px] font-bold uppercase tracking-wider mb-4">
+                    <span className="inline-flex items-center rounded-full bg-[#D4AF37]/8 border border-[#D4AF37]/20 text-[#8A6A12] [[data-theme=dark]_&]:text-[#D4AF37] px-3.5 py-1 text-[9px] font-bold uppercase tracking-wider mb-4">
                       {post.category}
                     </span>
                     <h3
@@ -150,7 +144,7 @@ export default function BlogPage() {
                         {post.readTime}
                       </span>
                     </div>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-[#D4AF37] text-[10px] font-bold uppercase tracking-wider group-hover:underline">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-[#8A6A12] [[data-theme=dark]_&]:text-[#D4AF37] text-[10px] font-bold uppercase tracking-wider group-hover:underline">
                       Read article <ArrowRight className="h-3 w-3" />
                     </span>
                   </motion.div>

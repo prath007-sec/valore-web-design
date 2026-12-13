@@ -2,14 +2,9 @@
 
 import { motion } from "framer-motion";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { useEffect } from "react";
 import { Scale, FileText } from "lucide-react";
 
 export default function TermsPage() {
-  useEffect(() => {
-    document.title = "Terms of Engagement | Valore";
-  }, []);
-
   return (
     <>
       <section className="pt-32 pb-20 bg-background text-foreground transition-colors duration-300">

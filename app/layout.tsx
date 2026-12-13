@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Valore crafts custom web architecture, brand identity systems, and high-performance digital platforms with senior engineering rigor by Pratham Verma.",
   metadataBase: new URL(siteUrl),
   alternates: {
-    canonical: siteUrl,
+    canonical: "./",
   },
   openGraph: {
     title: "Valore",
@@ -135,11 +135,6 @@ export default function RootLayout({
                     alternateName: ["Studio Valore", "Valore Web Design"],
                     publisher: { "@id": `${siteUrl}/#organization` },
                     inLanguage: "en-US",
-                    potentialAction: {
-                      "@type": "SearchAction",
-                      target: `${siteUrl}/work?q={search_term_string}`,
-                      "query-input": "required name=search_term_string",
-                    },
                   },
                   {
                     "@type": "WebPage",

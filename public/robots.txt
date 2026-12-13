@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://valorewebdesign.com/sitemap.xml

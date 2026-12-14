@@ -1,5 +1,6 @@
 "use client";
 
+import HeroBackground from "@/components/HeroBackground";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
@@ -66,8 +67,9 @@ const posts = [
 export default function BlogPage() {
   return (
     <>
-      <section className="pt-32 pb-16 bg-background transition-colors duration-300">
-        <div className="mx-auto max-w-[980px] px-6 text-center">
+      <section className="pt-32 pb-16 bg-background transition-colors duration-300 relative overflow-hidden">
+        <HeroBackground />
+        <div className="mx-auto max-w-[980px] px-6 relative z-10 text-center">
           <div className="mb-6 flex justify-center">
             <Breadcrumbs items={[{ label: "Blog", href: "/blog" }]} />
           </div>

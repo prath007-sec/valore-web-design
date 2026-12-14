@@ -1,5 +1,6 @@
 "use client";
 
+import HeroBackground from "@/components/HeroBackground";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
@@ -100,8 +101,9 @@ export default function ProcessPage() {
   return (
     <>
       {/* Page Header */}
-      <section className="pt-32 pb-16 bg-background text-foreground transition-colors duration-300 relative">
-        <div className="mx-auto max-w-[980px] px-6 text-center">
+      <section className="pt-32 pb-16 bg-background text-foreground transition-colors duration-300 relative overflow-hidden">
+        <HeroBackground />
+        <div className="mx-auto max-w-[980px] px-6 relative z-10 text-center">
           <div className="mb-6 flex justify-center">
             <Breadcrumbs items={[{ label: "Process", href: "/process" }]} />
           </div>

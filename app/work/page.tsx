@@ -1,5 +1,6 @@
 "use client";
 
+import HeroBackground from "@/components/HeroBackground";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -136,8 +137,9 @@ export default function WorkPage() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 pb-16 bg-background transition-colors duration-300 relative">
-        <div className="mx-auto max-w-[1100px] px-6">
+      <section className="pt-32 pb-16 bg-background transition-colors duration-300 relative overflow-hidden">
+        <HeroBackground />
+        <div className="mx-auto max-w-[1100px] px-6 relative z-10">
           <div className="mb-8">
             <Breadcrumbs items={[{ label: "Work", href: "/work" }]} />
           </div>

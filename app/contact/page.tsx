@@ -1,5 +1,6 @@
 "use client";
 
+import HeroBackground from "@/components/HeroBackground";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -9,8 +10,9 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 pb-14 bg-background transition-colors duration-300 relative">
-        <div className="mx-auto max-w-[980px] px-6 text-center">
+      <section className="pt-32 pb-14 bg-background transition-colors duration-300 relative overflow-hidden">
+        <HeroBackground />
+        <div className="mx-auto max-w-[980px] px-6 relative z-10 text-center">
           <div className="mb-6 flex justify-center">
             <Breadcrumbs items={[{ label: "Contact", href: "/contact" }]} />
           </div>

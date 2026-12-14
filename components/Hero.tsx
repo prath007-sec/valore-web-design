@@ -4,18 +4,12 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import dynamic from "next/dynamic";
 import { ArrowUpRight, ArrowRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import MaskedText from "./ui/MaskedText";
 import ScrambleText from "./ui/ScrambleText";
 import InquiryError from "./InquiryError";
+import HeroBackground from "./HeroBackground";
 import { submitInquiry, inquiryMailto, type Inquiry } from "@/lib/submitInquiry";
-
-// Dynamically load MeshGradient on client side to guarantee zero SSR hydration mismatches
-const MeshGradient = dynamic(
-  () => import("@paper-design/shaders-react").then((mod) => mod.MeshGradient),
-  { ssr: false }
-);
 
 const scopeOptions = [
   { value: "custom-web", label: "Custom Website" },
@@ -74,17 +68,8 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative lg:min-h-[94vh] flex flex-col justify-center bg-background text-foreground pt-28 sm:pt-32 pb-16 sm:pb-20 overflow-hidden transition-colors duration-300">
-      {/* Ambient shader background */}
-      <div className="absolute inset-0 pointer-events-none opacity-25 dark:opacity-40 overflow-hidden">
-        <MeshGradient
-          className="w-full h-full"
-          colors={["#000000", "#1a1a1a", "#2e2e2e", "#ffffff"]}
-          speed={0.85}
-          distortion={0.35}
-          swirl={0.15}
-        />
-      </div>
+    <section className="relative min-h-[100svh] flex flex-col justify-center bg-background text-foreground pt-28 sm:pt-32 pb-20 sm:pb-28 overflow-hidden transition-colors duration-300">
+      <HeroBackground />
 
       <div className="mx-auto max-w-[1240px] px-6 z-10 w-full relative">
         <div className="grid lg:grid-cols-12 gap-10 xl:gap-16 items-center">

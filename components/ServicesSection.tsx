@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CalendarCheck, Search, Smartphone } from "lucide-react";
+import { ArrowRight, CalendarCheck, Search, Smartphone } from "lucide-react";
+import Link from "next/link";
 import MaskedText from "./ui/MaskedText";
 
 // What a business owner gets, in their words. Technical detail lives on /process.
@@ -23,7 +24,7 @@ const services = [
   },
 ];
 
-export default function ServicesSection() {
+export default function ServicesSection({ moreHref }: { moreHref?: string }) {
   return (
     <section className="bg-background text-foreground border-b border-border py-24 sm:py-32 transition-colors duration-300">
       <div className="mx-auto max-w-[1140px] px-6">
@@ -60,6 +61,12 @@ export default function ServicesSection() {
             );
           })}
         </div>
+        {moreHref && (
+          <Link href={moreHref} className="group mt-10 inline-flex items-center gap-2 py-2 text-sm font-semibold text-foreground underline-offset-4 hover:underline">
+            See a website upgrade, before and after
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        )}
       </div>
     </section>
   );

@@ -320,7 +320,7 @@ export default function WorkPage() {
               Book Discovery Call <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/#pricing"
+              href="/pricing"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-foreground hover:border-[#D4AF37] transition-all"
             >
               See Pricing

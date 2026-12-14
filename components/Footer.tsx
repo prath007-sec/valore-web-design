@@ -9,7 +9,7 @@ import PixelWordmark from "./ui/PixelWordmark";
 // (design canvas: Valore footer options).
 const navItems = [
   { label: "Work", href: "/work" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
   { label: "Process", href: "/process" },
   { label: "Blog", href: "/blog" },

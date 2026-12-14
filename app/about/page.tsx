@@ -23,7 +23,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="About Valore"
-        intro="A one-person web studio in Springfield, Missouri."
+        intro="A web design studio in Springfield, Missouri, building sites that bring local businesses more customers."
       />
       <AboutMeSection />
       <Testimonial />

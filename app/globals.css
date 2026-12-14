@@ -473,6 +473,25 @@
     0 10px 30px -10px rgba(0, 0, 0, 0.18);
 }
 
+/* Hero form: the same glass as the navbar pill, as a panel */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02)), rgba(10, 10, 12, 0.55);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+[data-theme="light"] .glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 24px 50px -20px rgba(0, 0, 0, 0.2);
+}
+
 /* ── Cards: soft gold light that follows the cursor (see CardGlow.tsx) ── */
 .bg-card.rounded-3xl,
 .bg-card.rounded-\[28px\],

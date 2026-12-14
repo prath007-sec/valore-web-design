@@ -29,7 +29,7 @@ export default function AboutMeSection() {
             </span>
             <MaskedText
               as="h2"
-              text={["A LOCAL STUDIO.", "ONE PERSON YOU KNOW."]}
+              text={["BASED IN SPRINGFIELD.", "FOCUSED ON YOUR BUSINESS."]}
               className="mt-3 mb-6 text-foreground font-sans font-bold leading-[1.02] tracking-[-0.03em] uppercase"
               lineClassName="text-[clamp(2rem,4.5vw,3.25rem)] text-foreground"
               delay={0.1}

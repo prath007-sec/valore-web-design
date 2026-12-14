@@ -21,7 +21,7 @@ const scopeOptions = [
 const labelClass = "block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1";
 // text-base on mobile: iOS Safari zooms the page when a focused field is under 16px.
 const fieldClass =
-  "w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-foreground transition-colors";
+  "w-full rounded-xl border border-foreground/10 bg-foreground/[0.04] px-3.5 py-2.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-[#D4AF37] transition-colors";
 
 export default function Hero() {
   const router = useRouter();
@@ -133,9 +133,12 @@ export default function Hero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="scroll-mt-28 rounded-3xl border border-border bg-card/95 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden"
+              className="glass-panel scroll-mt-28 rounded-[28px] p-6 sm:p-8 relative overflow-hidden"
             >
-              <div className="pb-5 mb-5 border-b border-border">
+              <div className="pb-5 mb-5 border-b border-white/10 [[data-theme=light]_&]:border-black/10">
+                <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.25em] text-[#D4AF37]">
+                  Free quote · Reply in 24h
+                </span>
                 <h2 className="font-sans font-bold text-xl uppercase tracking-tight text-foreground">
                   Start a Project
                 </h2>
@@ -258,7 +261,7 @@ export default function Hero() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full group inline-flex items-center justify-center gap-2 rounded-xl bg-foreground text-background py-3.5 font-mono text-xs uppercase tracking-wider font-bold hover:opacity-90 active:scale-[0.99] transition-all shadow-md disabled:opacity-50 cursor-pointer"
+                      className="w-full group inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF37] text-black py-3.5 font-mono text-xs uppercase tracking-[0.12em] font-bold hover:opacity-90 active:scale-[0.99] transition-all disabled:opacity-50 cursor-pointer"
                     >
                       {submitting ? (
                         <>

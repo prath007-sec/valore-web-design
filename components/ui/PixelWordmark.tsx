@@ -139,9 +139,12 @@ export default function PixelWordmark({
             if (i === 5) {
               // E: the left part is built; the rest hangs in the air to the right.
               const frac = (px - x) / w;
-              if (frac > 0.42 + Math.random() * 0.2) {
+              // The top of the E is mostly built and it thins out toward the bottom arm,
+              // so it still reads as an E while looking unfinished.
+              const down = Math.min(1, Math.max(0, (y - (baseline - fontSize * 0.73)) / (fontSize * 0.73)));
+              if (frac > 0.8 - down * 0.32 + Math.random() * 0.16) {
                 const far = Math.pow(Math.random(), 1.6);
-                ox = fontSize * 0.06 + (frac - 0.4) * fontSize * 0.25 + far * room * 0.9;
+                ox = fontSize * 0.05 + far * room * 0.9;
                 oy = (Math.random() - 0.5) * fontSize * (0.15 + far * 0.9);
               }
             }

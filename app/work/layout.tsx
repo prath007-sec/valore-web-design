@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const title = "Selected Works";
 const description =
-  "Case studies from Valore: the SONIX Matrix synthesizer site, the Kick's Chicken digital menu, the LÜM Studio storefront and more custom builds.";
+  "Work from Valore: the Kick's Chicken website and the aligné studio booking site, plus concept builds like the SONIX Matrix synthesizer page and the LÜM Studio storefront.";
 
 export const metadata: Metadata = {
   title,

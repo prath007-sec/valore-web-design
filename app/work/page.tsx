@@ -9,31 +9,6 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 
 const projects = [
   {
-    id: "sonix-matrix",
-    name: "SONIX Matrix",
-    url: "https://sonix-matrix-audio.vercel.app/",
-    image: "/work/sonix-matrix.png",
-    location: "Audio / DSP Hardware",
-    tagline: "Tactile quantum dot-matrix synthesizer & generative spatial audio workstation.",
-    description:
-      "SONIX Matrix MK-IV is a tactile generative synthesizer and audio workstation driven by an illuminated quantum dot matrix interface. Powered by a 24x24 optical micro-array, 64-voice analog-modelled DSP, and real-time Web Audio API synthesis.",
-    problem:
-      "Modern sound design workstations separate producers from tactile physical intuition, relying on generic knob-and-fader screens that lack real-time optical expressiveness.",
-    solution:
-      "Engineered an interactive optical dot-matrix web architecture featuring suspended requestAnimationFrame loops, real-time Web Audio harmonic synthesis, dynamic audio visualizers (♫ Music Logo, Spectrum Analyzer, Vinyl Grooves, Studio Monitors), and zero-latency hardware control modeling.",
-    result:
-      "Delivered sub-millisecond tactile responsiveness directly in the browser, complete with full DAW ecosystem bridging and an international pre-order launch platform.",
-    elements: [
-      "Custom 24x24 optical micro-array canvas with visibility-gated RAF loop",
-      "Interactive Web Audio API polyphonic chord & arpeggio synthesis",
-      "Dynamic visualizer modes (♫ Music Logo, Equalizer, Vinyl, Studio Monitors)",
-      "Interactive browser sound audition deck with live gain & filter modulation",
-      "Comprehensive hardware engineering showcase with full DAW ecosystem compatibility",
-    ],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "HTML5 Canvas", "Web Audio API", "Vercel Edge"],
-    icon: Music,
-  },
-  {
     id: "kicks-chicken",
     name: "Kick's Chicken",
     url: "https://www.kickschicken.com/",
@@ -56,7 +31,60 @@ const projects = [
       "Sub-second page speeds with zero third-party ordering commissions",
     ],
     tech: ["Next.js", "Tailwind CSS", "Local SEO Schema", "Vercel Edge", "Semantic HTML5"],
+    kind: "Client project",
     icon: Utensils,
+  },
+  {
+    id: "aligne-studio",
+    name: "aligné studio",
+    url: "https://www.alignestudiomo.com/",
+    image: "/work/aligne-studio.png",
+    location: "Springfield, MO",
+    tagline: "Booking-first website for an on-demand heated Pilates studio.",
+    description:
+      "aligné studio is an on-demand, self-guided heated Pilates studio in Springfield, MO: private stations, video-guided workouts and colorful mood lighting. We built a site that explains how the studio works and gets people booked.",
+    problem:
+      "The studio works differently from a class-based gym, with no live instructors and private stations you reserve, so first-time visitors need to understand it quickly, then book, choose a membership and sign the waiver in one place.",
+    solution:
+      "A hand-built site with a clear how-it-works walkthrough, station reservations, membership options, an online liability waiver, and hours, address and phone in the header of every page.",
+    result:
+      "Visitors can learn how the studio works, reserve a station, pick a membership and sign the waiver online.",
+    elements: [
+      "Reserve-a-station booking flow",
+      "Membership and pass options",
+      "Online liability waiver",
+      "How-it-works walkthrough for first-time visitors",
+      "Hours, address and phone on every page",
+    ],
+    tech: ["HTML5", "CSS3", "JavaScript"],
+    kind: "Client project",
+    icon: Sparkles,
+  },
+  {
+    id: "sonix-matrix",
+    name: "SONIX Matrix",
+    url: "https://sonix-matrix-audio.vercel.app/",
+    image: "/work/sonix-matrix.png",
+    location: "Audio / DSP Hardware",
+    tagline: "Tactile quantum dot-matrix synthesizer & generative spatial audio workstation.",
+    description:
+      "Concept build: a product page for SONIX Matrix MK-IV, a fictional generative synthesizer with an illuminated dot-matrix interface. Built to show what real-time Web Audio synthesis and canvas animation can do in a browser.",
+    problem:
+      "Show a hardware product the way it would feel to use: sound you can trigger and a display that reacts, not just photos and a spec sheet.",
+    solution:
+      "Engineered an interactive optical dot-matrix web architecture featuring suspended requestAnimationFrame loops, real-time Web Audio harmonic synthesis, dynamic audio visualizers (♫ Music Logo, Spectrum Analyzer, Vinyl Grooves, Studio Monitors), and zero-latency hardware control modeling.",
+    result:
+      "A working in-browser demo: the synth plays chords and arpeggios live, and the dot-matrix display animates without slowing the page.",
+    elements: [
+      "Custom 24x24 optical micro-array canvas with visibility-gated RAF loop",
+      "Interactive Web Audio API polyphonic chord & arpeggio synthesis",
+      "Dynamic visualizer modes (♫ Music Logo, Equalizer, Vinyl, Studio Monitors)",
+      "Interactive browser sound audition deck with live gain & filter modulation",
+      "Comprehensive hardware engineering showcase with full DAW ecosystem compatibility",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "HTML5 Canvas", "Web Audio API", "Vercel Edge"],
+    kind: "Concept build",
+    icon: Music,
   },
   {
     id: "lum-studio",
@@ -66,13 +94,13 @@ const projects = [
     location: "St. Louis, MO",
     tagline: "Minimalist e-commerce storefront for a contemporary furniture designer.",
     description:
-      "LÜM Studio is a St. Louis-based furniture and interior design brand focused on clean, minimalist living. We built a stripped-down, luxury e-commerce experience that mirrors their physical design standards while delivering a frictionless purchasing flow.",
+      "Concept build: a storefront for LÜM Studio, a fictional St. Louis furniture brand focused on clean, minimalist living. Built to show a luxury e-commerce experience with a short, simple checkout.",
     problem:
-      "Generic Shopify themes bloated the site, slowed down page loads on mobile, and failed to reflect the high-end architectural aesthetic demanded by their clientele.",
+      "Design a store that feels as considered as the furniture: fast on phones, quiet typography and a checkout that takes a few taps.",
     solution:
       "Developed a custom Next.js storefront with tailored typography, sub-second product page transitions, seamless cart state management, and direct Stripe checkout.",
     result:
-      "A fast, focused storefront where product pages load in under a second and checkout takes a few taps, built to match the brand's minimalist design.",
+      "Product pages that load quickly and a cart-to-checkout flow shown end to end, matched to a minimalist design language.",
     elements: [
       "Full e-commerce cart & Stripe checkout flow",
       "Newsletter capture with instant promo code delivery",
@@ -81,6 +109,7 @@ const projects = [
       "Clean semantic architecture with sub-second page loads",
     ],
     tech: ["Next.js", "Tailwind CSS", "Stripe API", "Netlify", "Framer Motion"],
+    kind: "Concept build",
     icon: ShoppingCart,
   },
   {
@@ -91,13 +120,13 @@ const projects = [
     location: "New York, NY",
     tagline: "High-impact visual showcase for an urban architectural firm.",
     description:
-      "Vanguard Architects needed a web presence that matched their international reputation in urban planning, interior architecture, and sustainable commercial design.",
+      "Concept build: an editorial web presence for Vanguard Architects, a fictional firm working in urban planning, interior architecture and sustainable commercial design.",
     problem:
-      "Their previous web presence was static, difficult to update, and failed to communicate their scale across multi-city project locations.",
+      "Present work from several cities in one place, in a layout bold enough for an architecture audience and easy to keep up to date.",
     solution:
       "Engineered an editorial-style digital showcase with bold grid layouts, interactive project filter categories, and a clean global office presence directory.",
     result:
-      "An editorial portfolio that shows the firm's full range of work across cities and is simple to keep up to date.",
+      "An editorial portfolio that shows a full range of projects across cities, from 4K screens down to phones.",
     elements: [
       "Dynamic service & portfolio showcase with detailed project briefs",
       "Multi-location corporate presence mapping",
@@ -105,6 +134,7 @@ const projects = [
       "Editorial typography with smooth scroll transitions",
     ],
     tech: ["Next.js", "Tailwind CSS", "Framer Motion", "Netlify"],
+    kind: "Concept build",
     icon: Building,
   },
   {
@@ -115,20 +145,21 @@ const projects = [
     location: "Ann Arbor, MI",
     tagline: "Interactive property management platform with live rental listings.",
     description:
-      "Harbor & Hearth is a boutique property management firm in Michigan. We built a warm, inviting platform showcasing their active residential portfolio with interactive market analytics.",
+      "Concept build: a listings platform for Harbor & Hearth, a fictional boutique property manager in Michigan, with interactive rental market charts.",
     problem:
-      "Prospective tenants had to download PDF flyers or wait for phone callbacks to view rental availability and property specs.",
+      "Let prospective tenants see what's available, and the details, without downloading PDF flyers or waiting for a callback.",
     solution:
       "Constructed a dynamic listings catalog with instant search filters, unit specifications, and an interactive local rental market intelligence chart.",
     result:
-      "Tenants can browse available units and send an inquiry online, instead of waiting on PDF flyers or phone callbacks.",
+      "Tenants can browse units, filter instantly and send an inquiry online.",
     elements: [
-      "Filterable property catalog with 15+ live units",
+      "Filterable property catalog with 15+ sample units",
       "Interactive market intelligence and pricing charts",
       "Fast leasing inquiry forms with automated notifications",
       "Warm earth-toned responsive design system",
     ],
     tech: ["HTML5", "CSS3", "JavaScript", "Chart.js", "Vercel"],
+    kind: "Concept build",
     icon: Layers,
   },
 ];
@@ -196,6 +227,9 @@ export default function WorkPage() {
                       <span className="text-[10px] text-[#D4AF37] font-bold uppercase tracking-wider">
                         {project.location}
                       </span>
+                      <span className="ml-2 inline-block rounded-full border border-border px-2 py-0.5 text-[9px] font-mono uppercase tracking-wider text-muted-foreground align-middle">
+                        {project.kind}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -229,7 +263,7 @@ export default function WorkPage() {
                 <div className="grid gap-4 md:grid-cols-3 mb-8">
                   <div className="p-5 rounded-2xl bg-card border border-border">
                     <span className="text-red-400 text-[10px] font-bold uppercase tracking-wider block mb-2">
-                      1. The Bottleneck
+                      {project.kind === "Concept build" ? "1. The Brief" : "1. The Bottleneck"}
                     </span>
                     <p className="text-muted-foreground text-xs leading-relaxed">
                       {project.problem}
@@ -238,7 +272,7 @@ export default function WorkPage() {
 
                   <div className="p-5 rounded-2xl bg-card border border-[#D4AF37]/30 bg-[#D4AF37]/[0.02]">
                     <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-wider block mb-2">
-                      2. The Solution
+                      {project.kind === "Concept build" ? "2. The Build" : "2. The Solution"}
                     </span>
                     <p className="text-muted-foreground text-xs leading-relaxed">
                       {project.solution}
@@ -247,7 +281,7 @@ export default function WorkPage() {
 
                   <div className="p-5 rounded-2xl bg-card border border-emerald-500/30 bg-emerald-500/[0.02]">
                     <span className="text-emerald-400 text-[10px] font-bold uppercase tracking-wider block mb-2">
-                      3. Measurable Result
+                      {project.kind === "Concept build" ? "3. What It Shows" : "3. The Result"}
                     </span>
                     <p className="text-muted-foreground text-xs leading-relaxed">
                       {project.result}

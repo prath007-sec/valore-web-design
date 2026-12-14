@@ -65,96 +65,73 @@ function Tooth({ className = "" }: { className?: string }) {
   );
 }
 
-// The upgraded site has its own dental look (teal and mint, friendly and
-// rounded), deliberately not Valore's black and gold.
+// The upgraded site has its own dental look (teal and mint), not Valore's
+// black and gold. It is kept sparse on purpose: one headline, one action,
+// one booking card.
 function NewSite() {
   const teal = "#0f766e";
   return (
-    <div style={{ width: W, height: H, fontFamily: "Inter, system-ui, sans-serif" }} className="relative overflow-hidden bg-[#f3fbf9] text-[#0b2b2a]">
+    <div style={{ width: W, height: H, fontFamily: "Inter, system-ui, sans-serif" }} className="relative flex flex-col overflow-hidden bg-[#f3fbf9] text-[#0b2b2a]">
       <div className="absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full bg-[#99f6e4]/50 blur-3xl" />
-      <div className="absolute -bottom-40 left-40 h-[380px] w-[380px] rounded-full bg-[#bae6fd]/50 blur-3xl" />
 
       {/* Top bar */}
-      <div className="relative flex items-center justify-between px-10 py-5">
-        <p className="flex items-center gap-2 text-[19px] font-extrabold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl text-white" style={{ background: teal }}>
+      <div className="relative flex items-center justify-between px-12 py-6">
+        <p className="flex items-center gap-2.5 text-[19px] font-extrabold tracking-tight">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white" style={{ background: teal }}>
             <Tooth className="h-[18px] w-[18px]" />
           </span>
           Brightside <span className="font-medium text-[#3f6b68]">Family Dental</span>
         </p>
-        <div className="flex items-center gap-6 text-[13px] font-medium text-[#3f6b68]">
-          <span>Services</span><span>Meet the dentists</span><span>Insurance</span>
-          <span className="flex items-center gap-1.5 text-[#0b2b2a]"><Phone className="h-3.5 w-3.5" /> 555-0100</span>
-          <span className="rounded-full px-4 py-2 font-semibold text-white" style={{ background: teal }}>Book a visit</span>
+        <div className="flex items-center gap-8 text-[14px] font-medium text-[#3f6b68]">
+          <span>Services</span>
+          <span>Dentists</span>
+          <span>Insurance</span>
+          <span className="rounded-full px-5 py-2.5 font-semibold text-white" style={{ background: teal }}>Book a visit</span>
         </div>
       </div>
 
-      <div className="relative grid grid-cols-[1.1fr_1fr] gap-8 px-10 pt-4">
-        {/* Left: headline */}
+      <div className="relative grid flex-1 grid-cols-[1.15fr_1fr] items-center gap-12 px-12 pb-10">
+        {/* Headline and one action */}
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold shadow-sm" style={{ color: teal }}>
-            <span className="h-2 w-2 rounded-full bg-[#10b981]" /> Open today until 5:00 · New patients welcome
-          </span>
-          <p className="mt-4 text-[48px] font-extrabold leading-[1] tracking-[-0.035em]">
-            Gentle dentistry for the <span style={{ color: teal }}>whole family.</span>
+          <p className="whitespace-nowrap text-[50px] font-extrabold leading-[1.05] tracking-[-0.04em]">
+            Your family dentist.
+            <br />
+            <span style={{ color: teal }}>Book online.</span>
           </p>
-          <p className="mt-4 max-w-[430px] text-[15.5px] leading-relaxed text-[#3f6b68]">
-            Dr. Maya and Dr. Sam have looked after local smiles since 1998. Book a cleaning, a checkup or a same-day emergency
-            visit online in under a minute.
+          <p className="mt-5 max-w-[400px] text-[17px] leading-relaxed text-[#3f6b68]">
+            Dr. Maya and Dr. Sam have treated local families since 1998.
           </p>
-          <div className="mt-5 flex items-center gap-3">
-            <span className="flex items-center gap-2 rounded-full px-6 py-3.5 text-[14px] font-semibold text-white shadow-lg shadow-teal-900/20" style={{ background: teal }}>
+          <div className="mt-8 flex items-center gap-5">
+            <span className="flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold text-white shadow-lg shadow-teal-900/20" style={{ background: teal }}>
               <CalendarCheck className="h-4 w-4" /> Book an appointment
             </span>
-            <span className="flex items-center gap-2 rounded-full border border-[#0f766e]/20 bg-white px-5 py-3.5 text-[14px] font-semibold">
-              <MapPin className="h-4 w-4" style={{ color: teal }} /> Get directions
+            <span className="flex items-center gap-2 text-[15px] font-semibold">
+              <Phone className="h-4 w-4" style={{ color: teal }} /> 555-0100
             </span>
           </div>
-          <div className="mt-5 flex items-center gap-4 whitespace-nowrap text-[12px] font-medium text-[#3f6b68]">
-            <span className="flex shrink-0 items-center gap-1">
-              {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-3.5 w-3.5" style={{ color: teal, fill: teal }} />)}
-              <span className="ml-1 text-[#0b2b2a]">4.9 rating</span>
-            </span>
-            <span>Most insurance accepted</span>
-            <span>Kids love us</span>
-          </div>
+          <p className="mt-8 flex items-center gap-1.5 text-[13px] font-medium text-[#3f6b68]">
+            {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4" style={{ color: teal, fill: teal }} />)}
+            <span className="ml-1.5">Rated 4.9 by patients</span>
+          </p>
         </div>
 
-        {/* Right: booking and services */}
-        <div className="space-y-3">
-          <div className="rounded-[26px] bg-white p-5 shadow-xl shadow-teal-900/10">
-            <div className="flex items-center justify-between">
-              <p className="text-[14px] font-bold">Next openings</p>
-              <div className="flex -space-x-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#ccfbf1] text-[11px] font-bold" style={{ color: teal }}>DM</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#e0f2fe] text-[11px] font-bold text-[#0369a1]">DS</span>
-              </div>
+        {/* Booking card */}
+        <div className="rounded-[30px] bg-white p-7 shadow-2xl shadow-teal-900/10">
+          <p className="text-[13px] font-semibold uppercase tracking-wider" style={{ color: teal }}>Next openings</p>
+          <div className="mt-4 space-y-2.5 text-[16px] font-semibold">
+            <div className="flex items-center justify-between rounded-2xl px-5 py-4 text-white" style={{ background: teal }}>
+              <span>Today</span><span>3:30 PM</span>
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[13px] font-semibold">
-              <span className="rounded-2xl py-2.5 text-white" style={{ background: teal }}>Today 3:30</span>
-              <span className="rounded-2xl bg-[#f0fdfa] py-2.5">Tue 9:00</span>
-              <span className="rounded-2xl bg-[#f0fdfa] py-2.5">Tue 1:15</span>
+            <div className="flex items-center justify-between rounded-2xl bg-[#f0fdfa] px-5 py-4">
+              <span>Tuesday</span><span>9:00 AM</span>
             </div>
-            <p className="mt-3 text-[12px] text-[#3f6b68]">Pick a time and we&apos;ll text you a reminder. No phone call needed.</p>
+            <div className="flex items-center justify-between rounded-2xl bg-[#f0fdfa] px-5 py-4">
+              <span>Tuesday</span><span>1:15 PM</span>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-3 text-[13px] font-semibold">
-            {[
-              ["Cleanings & checkups", "#ccfbf1"],
-              ["Teeth whitening", "#e0f2fe"],
-              ["Kids' dentistry", "#fef3c7"],
-              ["Same-day emergencies", "#ffe4e6"],
-            ].map(([label, tint]) => (
-              <div key={label} className="flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-3 shadow-sm">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl" style={{ background: tint, color: teal }}>
-                  <Tooth className="h-4 w-4" />
-                </span>
-                {label}
-              </div>
-            ))}
-          </div>
-          <div className="rounded-2xl bg-[#0b2b2a] px-4 py-3.5 text-[13px] leading-snug text-[#ccfbf1]">
-            &ldquo;My six-year-old asked when we can go back. Booked the whole family from my phone.&rdquo;
-          </div>
+          <p className="mt-5 flex items-center gap-2 text-[13px] text-[#3f6b68]">
+            <MapPin className="h-4 w-4" style={{ color: teal }} /> 120 Main Street. Open today until 5:00.
+          </p>
         </div>
       </div>
     </div>

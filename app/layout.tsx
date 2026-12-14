@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import CardGlow from "@/components/CardGlow";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeContext";
 import CookieBanner from "@/components/CookieBanner";
@@ -211,6 +212,7 @@ export default function RootLayout({
               }).replace(/</g, "\\u003c"),
             }}
           />
+          <CardGlow />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

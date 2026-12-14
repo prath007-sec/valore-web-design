@@ -6,6 +6,7 @@ import AboutMeSection from "@/components/AboutMeSection";
 import PricingQuoteSection from "@/components/PricingQuoteSection";
 import DiscoveryScheduler from "@/components/DiscoveryScheduler";
 import ProjectShowcase from "@/components/ProjectShowcase";
+import UpgradeDemo from "@/components/UpgradeDemo";
 import AnimatedSection from "@/components/AnimatedSection";
 import MaskedText from "@/components/ui/MaskedText";
 
@@ -22,6 +23,9 @@ export default function Home() {
     <>
       {/* ─── HERO SECTION ─── */}
       <Hero />
+
+      {/* ─── BEFORE / AFTER DEMO ─── */}
+      <UpgradeDemo />
 
       {/* ─── SELECTED WORK (stacked project cards) ─── */}
       <ProjectShowcase />

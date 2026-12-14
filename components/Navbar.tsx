@@ -49,14 +49,13 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "backdrop-blur-2xl bg-background/85 border-b border-border shadow-sm py-3"
-            : "backdrop-blur-xl bg-background/60 border-b border-border/40 py-4"
-        }`}
-      >
-        <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-6">
+      {/* Floating glass pill */}
+      <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-6">
+        <nav
+          className={`glass-pill pointer-events-auto mx-auto flex max-w-[1120px] items-center justify-between rounded-full pl-5 pr-2.5 transition-all duration-500 sm:pl-7 sm:pr-3 ${
+            scrolled ? "py-1.5" : "py-2.5"
+          }`}
+        >
           {/* Brand Logo */}
           <Link
             href="/"

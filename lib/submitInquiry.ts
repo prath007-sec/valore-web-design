@@ -7,7 +7,7 @@
 // Send FormData, not JSON: a JSON body makes the browser send a CORS preflight,
 // which Web3Forms does not answer.
 
-const WEB3FORMS_ACCESS_KEY = "94fc2fd5-4066-49f4-b618-58e6512698a8";
+const WEB3FORMS_ACCESS_KEY = "e14de78b-3654-4397-bdb0-a24c9e3745dc";
 export const CONTACT_EMAIL = "contact@valorewebdesign.com";
 
 export type Inquiry = {

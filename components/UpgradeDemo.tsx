@@ -1,9 +1,9 @@
 "use client";
 
 // Before / after demo. Two versions of a made-up dentist's homepage sit on top
-// of each other in a browser frame; a band of gold ASCII characters marks the
-// split. Drag it, use the arrow keys, or press "Upgrade with Valore" to sweep
-// the band across and turn the old site into the new one.
+// of each other in a browser frame. Pressing "Upgrade with Valore" sends a cloud
+// of gold ASCII characters across the frame that dissolves the old site into the
+// new one. There is no draggable slider.
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarCheck, MapPin, Phone, RotateCcw, Sparkles, Star } from "lucide-react";
@@ -111,17 +111,12 @@ function NewSite() {
 
 export default function UpgradeDemo() {
   const frameRef = useRef<HTMLDivElement>(null);
-  const bandRef = useRef<HTMLCanvasElement>(null);
-  const posRef = useRef(12);
-  const [pos, setPosState] = useState(12); // percent of the frame showing the new site
-  const [scale, setScale] = useState(1);
-  const [sweeping, setSweeping] = useState(false);
+  const fxRef = useRef<HTMLCanvasElement>(null);
+  const newRef = useRef<HTMLDivElement>(null);
   const animRef = useRef(0);
-
-  const setPos = (v: number) => {
-    posRef.current = Math.min(100, Math.max(0, v));
-    setPosState(posRef.current);
-  };
+  const [scale, setScale] = useState(1);
+  const [upgraded, setUpgraded] = useState(false);
+  const [sweeping, setSweeping] = useState(false);
 
   // Fit the 1000x600 mock sites to the frame width.
   useEffect(() => {
@@ -132,82 +127,79 @@ export default function UpgradeDemo() {
     return () => ro.disconnect();
   }, []);
 
-  // The slider: a single column of gold characters at the split, no backing.
-  useEffect(() => {
-    const canvas = bandRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0, visible = false, last = 0;
-    const draw = (now: number) => {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (canvas.width !== Math.round(w * dpr)) {
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      ctx.font = "800 14px ui-monospace, SFMono-Regular, Menlo, monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      // one column of characters, changing a few at a time
-      const cell = 16;
-      let row = 0;
-      for (let y = cell / 2; y < h; y += cell, row++) {
-        const tick = Math.floor(now / 450 + row * 0.37);
-        const g = Math.abs(Math.floor(Math.sin(row * 12.9898 + tick * 78.233) * 43758.5453)) % GLYPHS.length;
-        const glow = 0.7 + 0.3 * Math.sin(now / 500 + row * 0.6);
-        ctx.fillStyle = `rgba(212,175,55,${glow.toFixed(2)})`;
-        ctx.fillText(GLYPHS[g], w / 2, y);
-      }
-    };
-    const loop = (now: number) => {
-      if (now - last > 60) { draw(now); last = now; }
-      if (visible && !reduce) raf = requestAnimationFrame(loop);
-    };
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (!visible) return;
-      if (reduce) draw(0);
-      else raf = requestAnimationFrame(loop);
-    });
-    io.observe(canvas);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-    };
-  }, []);
-
   useEffect(() => () => cancelAnimationFrame(animRef.current), []);
 
-  const sweepTo = (target: number) => {
+  // Show `shown` (0..1) of the new site from the left.
+  const reveal = (shown: number) => {
+    if (newRef.current) newRef.current.style.clipPath = `inset(0 ${(100 - shown * 100).toFixed(2)}% 0 0)`;
+  };
+
+  // The morph: a wide, ragged cloud of gold characters sweeps across the frame.
+  // Behind it the other site is already in place, so the page seems to dissolve
+  // into characters and re-form.
+  const morph = (toNew: boolean) => {
+    const canvas = fxRef.current;
+    const frame = frameRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !frame || !ctx) return;
     cancelAnimationFrame(animRef.current);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setPos(target);
-    const from = posRef.current, start = performance.now(), dur = 1900;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      reveal(toNew ? 1 : 0);
+      return setUpgraded(toNew);
+    }
+    const w = frame.clientWidth, h = frame.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cell = w < 500 ? 11 : 16;
+    const half = w * 0.2; // half-width of the cloud
+    const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
+    const hash = (a: number, b: number, c: number) => {
+      const v = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    const start = performance.now(), dur = 2400;
     setSweeping(true);
+
     const tick = (now: number) => {
       const k = Math.min(1, (now - start) / dur);
-      const eased = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      setPos(from + (target - from) * eased);
+      const eased = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const travel = toNew ? eased : 1 - eased;
+      const front = -half + travel * (w + half * 2); // centre of the cloud
+      reveal(Math.min(1, Math.max(0, front / w)));
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = `700 ${cell - 3}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const step = Math.floor(now / 90);
+      for (let r = 0; r < rows; r++) {
+        // each row's edge wobbles, so the cloud has no straight side
+        const wobble = Math.sin(r * 0.45 + now / 260) * half * 0.22 + (hash(r, 7, 1) - 0.5) * half * 0.3;
+        for (let c = 0; c < cols; c++) {
+          const x = c * cell + cell / 2;
+          const d = Math.abs(x - front - wobble) / half;
+          if (d >= 1) continue;
+          const density = Math.pow(1 - d, 0.8);
+          if (hash(c, r, step) > density * 1.15) continue;
+          ctx.fillStyle = "#0a0a0a";
+          ctx.fillRect(c * cell, r * cell, cell, cell);
+          ctx.fillStyle = hash(c, r, step + 9) > 0.86 ? "#FFF3C4" : `rgba(212,175,55,${(0.55 + density * 0.45).toFixed(2)})`;
+          ctx.fillText(GLYPHS[Math.floor(hash(r, c, step + 3) * GLYPHS.length)], x, r * cell + cell / 2);
+        }
+      }
+
       if (k < 1) animRef.current = requestAnimationFrame(tick);
-      else setSweeping(false);
+      else {
+        ctx.clearRect(0, 0, w, h);
+        reveal(toNew ? 1 : 0);
+        setUpgraded(toNew);
+        setSweeping(false);
+      }
     };
     animRef.current = requestAnimationFrame(tick);
   };
-
-  const drag = (e: React.PointerEvent) => {
-    if (e.buttons !== 1 && e.type !== "pointerdown") return;
-    const box = frameRef.current?.getBoundingClientRect();
-    if (!box) return;
-    cancelAnimationFrame(animRef.current);
-    setSweeping(false);
-    setPos(((e.clientX - box.left) / box.width) * 100);
-  };
-
-  const upgraded = pos > 50;
 
   return (
     <section id="upgrade" className="scroll-mt-20 border-b border-border bg-background py-24 sm:py-32 text-foreground">
@@ -224,12 +216,12 @@ export default function UpgradeDemo() {
               stagger={0.1}
             />
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Drag the gold line, or press the button, to see what an upgrade does for a local business.
+              Press the button to see what an upgrade does for a local business.
             </p>
           </div>
           <button
             type="button"
-            onClick={() => sweepTo(upgraded ? 4 : 96)}
+            onClick={() => morph(!upgraded)}
             disabled={sweeping}
             className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#D4AF37] px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.12em] text-black transition-opacity hover:opacity-90 disabled:opacity-70 sm:w-fit"
           >
@@ -247,39 +239,19 @@ export default function UpgradeDemo() {
             <span className="ml-3 truncate font-mono text-[11px] text-muted-foreground">brightsidefamilydental.example</span>
             <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{upgraded ? "After" : "Before"}</span>
           </div>
-          <div
-            ref={frameRef}
-            onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); drag(e); }}
-            onPointerMove={drag}
-            className="relative cursor-ew-resize touch-pan-y select-none overflow-hidden"
-            style={{ height: H * scale }}
-          >
-            <div aria-hidden="true" className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${scale})` }}>
+          <div ref={frameRef} className="relative select-none overflow-hidden" style={{ height: H * scale }}>
+            <div aria-hidden={upgraded} className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${scale})` }}>
               <OldSite />
             </div>
             <div
-              aria-hidden="true"
+              ref={newRef}
+              aria-hidden={!upgraded}
               className="absolute left-0 top-0 origin-top-left"
-              style={{ transform: `scale(${scale})`, clipPath: `inset(0 ${100 - pos}% 0 0)` }}
+              style={{ transform: `scale(${scale})`, clipPath: "inset(0 100% 0 0)" }}
             >
               <NewSite />
             </div>
-            {/* ASCII band at the split */}
-            <canvas
-              ref={bandRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 h-full w-[18px] -translate-x-1/2 [filter:drop-shadow(0_0_1px_rgba(0,0,0,0.9))_drop-shadow(0_0_6px_rgba(212,175,55,0.55))]"
-              style={{ left: `${pos}%` }}
-            />
-            <input
-              type="range"
-              min={0}
-              max={100}
-              value={Math.round(pos)}
-              onChange={(e) => setPos(Number(e.target.value))}
-              aria-label="Show more of the upgraded website"
-              className="absolute inset-x-0 bottom-0 h-6 w-full cursor-ew-resize opacity-0 focus-visible:opacity-100"
-            />
+            <canvas ref={fxRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
           </div>
         </div>
         <p className="mt-4 text-center text-xs text-muted-foreground">Example only. Brightside Family Dental is a made-up business.</p>

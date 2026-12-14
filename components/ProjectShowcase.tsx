@@ -43,6 +43,15 @@ const projects: Project[] = [
     kind: "Client project",
   },
   {
+    name: "Nawab's Indian Cuisine",
+    type: "Restaurant website",
+    location: "Osage Beach, MO",
+    description: "A menu-first site with online ordering, catering trays, the weekend buffet and real Google reviews.",
+    url: "https://nawabsosagebeach.vercel.app/",
+    image: "/work/nawabs.png",
+    kind: "Client project",
+  },
+  {
     name: "SONIX Matrix",
     type: "Product showcase",
     location: "Audio hardware",

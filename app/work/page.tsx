@@ -61,6 +61,32 @@ const projects = [
     icon: Sparkles,
   },
   {
+    id: "nawabs",
+    name: "Nawab's Indian Cuisine",
+    url: "https://nawabsosagebeach.vercel.app/",
+    image: "/work/nawabs.png",
+    location: "Osage Beach, MO",
+    tagline: "Menu, online ordering and catering for an Indian restaurant at the Lake of the Ozarks.",
+    description:
+      "Nawab's Indian Cuisine is a new Indian restaurant in Osage Beach, MO, serving dine-in, takeout and delivery with a weekend all-you-can-eat buffet. We built their first website ahead of launch.",
+    problem:
+      "A brand-new restaurant needed to be found and ordered from right away: a full menu, buffet times and catering options in one place, without relying on third-party apps.",
+    solution:
+      "A hand-built site with a categorized menu and cart for online orders, weekend buffet details, quarter-, half- and full-tray catering, real Google reviews, and tap-to-call and directions throughout.",
+    result:
+      "Guests can browse the menu, order for pickup, check buffet hours and plan catering from their phone, with the restaurant's own phone number one tap away.",
+    elements: [
+      "Categorized menu with cart for online orders",
+      "Weekend buffet details and pricing",
+      "Catering by tray size with call-to-order",
+      "Real Google reviews on the homepage",
+      "Halal and gluten-free options highlighted",
+    ],
+    tech: ["HTML5", "CSS3", "JavaScript", "Vercel"],
+    kind: "Client project",
+    icon: Utensils,
+  },
+  {
     id: "sonix-matrix",
     name: "SONIX Matrix",
     url: "https://sonix-matrix-audio.vercel.app/",

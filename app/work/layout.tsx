@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const title = "Selected Works";
 const description =
-  "Work from Valore: the Kick's Chicken website and the aligné studio booking site, plus concept builds like the SONIX Matrix synthesizer page and the LÜM Studio storefront.";
+  "Work from Valore: the Kick's Chicken website, the aligné studio booking site and Nawab's Indian Cuisine, plus concept builds like the SONIX Matrix synthesizer page and the LÜM Studio storefront.";
 
 export const metadata: Metadata = {
   title,

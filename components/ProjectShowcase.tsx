@@ -5,7 +5,7 @@
 // buried card scales back and dims. Scrolls vertically, so it never hijacks
 // sideways scrolling on phones. Reduced motion: cards stack without animation.
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
@@ -73,6 +73,20 @@ const projects: Project[] = [
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+// Matches the CSS that turns the stacking on (laptop-size and tall enough).
+const STACK_QUERY = "(min-width: 1024px) and (min-height: 700px)";
+function useStacked() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(STACK_QUERY);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(STACK_QUERY).matches,
+    () => false
+  );
+}
+
 function ProjectCard({
   project,
   index,
@@ -85,6 +99,7 @@ function ProjectCard({
   stackProgress: MotionValue<number>;
 }) {
   const reduce = useReducedMotion();
+  const stacked = useStacked();
   const cardRef = useRef<HTMLDivElement>(null);
 
   // As this card rises into place, its screenshot settles from a slight zoom.
@@ -105,11 +120,13 @@ function ProjectCard({
   return (
     <div
       ref={cardRef}
-      className={`sticky ${index === total - 1 ? "pb-4" : "pb-10 lg:pb-0 lg:h-[64vh]"} [@media(max-height:560px)]:static [@media(max-height:560px)]:h-auto [@media(max-height:560px)]:mb-6`}
-      style={{ top: `calc(88px + ${index * 14}px)` }}
+      // Cards stack only on laptop-size screens tall enough to show a whole card;
+      // on phones, tablets and short windows they are a plain list.
+      className={`mb-6 [@media(min-width:1024px)_and_(min-height:700px)]:mb-0 ${index === total - 1 ? "[@media(min-width:1024px)_and_(min-height:700px)]:pb-4" : "[@media(min-width:1024px)_and_(min-height:700px)]:h-[64vh]"} [@media(min-width:1024px)_and_(min-height:700px)]:sticky [@media(min-width:1024px)_and_(min-height:700px)]:top-[var(--stack-top)]`}
+      style={{ ["--stack-top" as string]: `calc(88px + ${index * 14}px)` }}
     >
       <motion.article
-        style={reduce ? undefined : { scale, transformOrigin: "50% 0%" }}
+        style={reduce || !stacked ? undefined : { scale, transformOrigin: "50% 0%" }}
         className="relative overflow-hidden rounded-[28px] border border-border bg-card shadow-2xl"
       >
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -167,7 +184,7 @@ function ProjectCard({
                 <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
                 <span className="ml-3 truncate font-mono text-[11px] text-muted-foreground">{host}</span>
               </div>
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div className="relative aspect-[16/9] overflow-hidden">
                 <motion.div className="absolute inset-0" style={reduce ? undefined : { scale: imageScale }}>
                   <Image
                     src={project.image}
@@ -183,7 +200,7 @@ function ProjectCard({
         </div>
 
         {/* Dims the card as the next one covers it */}
-        {!reduce && (
+        {!reduce && stacked && (
           <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: shade }} />
         )}
       </motion.article>

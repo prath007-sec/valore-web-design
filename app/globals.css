@@ -277,26 +277,16 @@
   backdrop-filter: blur(12px);
 }
 
+[data-theme="light"] .apple-badge {
+  color: #7a5c0e;
+  background: rgba(212, 175, 55, 0.12);
+}
+
 /* ── Apple header compression ── */
 .apple-headline {
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
-}
-
-/* ── Apple Metallic & Titanium Typography ── */
-.apple-metallic-text {
-  background: linear-gradient(180deg, #FFFFFF 20%, #A1A1A6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.apple-gold-text {
-  background: linear-gradient(135deg, #FFF4CC 0%, #D4AF37 50%, #B3881E 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 /* ── Apple Bento Card ── */
@@ -413,18 +403,6 @@
   box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.4);
 }
 
-/* ── Gold and Silver luxury gradient text ── */
-.gradient-text {
-  background-image: linear-gradient(135deg, #FFF2B2 0%, #D4AF37 40%, #FFFFFF 85%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-[data-theme="light"] .gradient-text {
-  background-image: linear-gradient(135deg, #C5A028 10%, #2A2510 50%, #000000 90%);
-}
-
 /* ── Step connector line ── */
 .step-connector {
   position: relative;
@@ -455,7 +433,7 @@
 
 /* ── Floating navbar: liquid-glass pill ── */
 .glass-pill {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)), rgba(12, 12, 14, 0.5);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)), rgba(12, 12, 14, 0.72);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -465,7 +443,7 @@
     0 10px 36px -8px rgba(0, 0, 0, 0.55);
 }
 [data-theme="light"] .glass-pill {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.45));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),

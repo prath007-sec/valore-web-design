@@ -1,5 +1,6 @@
 "use client";
 
+import HeroBackground from "@/components/HeroBackground";
 import { motion } from "framer-motion";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Scale, FileText } from "lucide-react";
@@ -7,8 +8,9 @@ import { Scale, FileText } from "lucide-react";
 export default function TermsPage() {
   return (
     <>
-      <section className="pt-32 pb-20 bg-background text-foreground transition-colors duration-300">
-        <div className="mx-auto max-w-[760px] px-6">
+      <section className="relative overflow-hidden pt-32 pb-20 bg-background text-foreground transition-colors duration-300">
+        <div className="absolute inset-x-0 top-0 h-[560px]"><HeroBackground /></div>
+        <div className="mx-auto max-w-[760px] px-6 relative z-10">
           <div className="mb-8">
             <Breadcrumbs items={[{ label: "Terms of Engagement", href: "/terms" }]} />
           </div>

@@ -215,11 +215,11 @@ export default function WorkPage() {
                     sizes="(max-width: 1100px) 100vw, 1100px"
                     priority={i === 0}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-between p-6">
-                    <span className="text-white text-xs font-semibold">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-end sm:justify-between gap-4 p-4 sm:p-6">
+                    <span className="hidden sm:block text-white text-xs font-semibold">
                       {project.tagline}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#D4AF37] text-black text-xs font-bold uppercase tracking-wider shadow-lg group-hover:bg-white transition-colors">
+                    <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 px-4 py-2 rounded-full bg-[#D4AF37] text-black text-xs font-bold uppercase tracking-wider shadow-lg group-hover:bg-white transition-colors">
                       Visit Live Site <ExternalLink className="h-3.5 w-3.5" />
                     </span>
                   </div>

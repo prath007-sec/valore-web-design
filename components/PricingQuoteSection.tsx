@@ -150,12 +150,12 @@ export default function PricingQuoteSection({
                       <div className="w-8 h-8 rounded-full border border-border flex items-center justify-center text-muted-foreground">
                         <Icon className="h-4 w-4" />
                       </div>
-                      <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
+                      <span className="whitespace-nowrap font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
                         {tier.tagline}
                       </span>
                     </div>
                     {tier.badge && (
-                      <span className="font-mono text-[9px] tracking-widest uppercase bg-foreground text-background font-bold px-3 py-1 rounded-full">
+                      <span className="whitespace-nowrap font-mono text-[9px] tracking-widest uppercase bg-foreground text-background font-bold px-3 py-1 rounded-full">
                         {tier.badge}
                       </span>
                     )}

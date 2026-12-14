@@ -74,10 +74,10 @@ export default function Footer() {
               &copy; {year} Studio Valore<span className="hidden sm:inline"> · Built by Pratham Verma</span>
             </span>
             <div className="flex gap-5 sm:gap-6">
-              <Link href="/privacy" className="inline-flex min-h-8 items-center hover:text-foreground">
+              <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-foreground">
                 Privacy
               </Link>
-              <Link href="/terms" className="inline-flex min-h-8 items-center hover:text-foreground">
+              <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-foreground">
                 Terms
               </Link>
             </div>

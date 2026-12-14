@@ -237,7 +237,7 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                             type="button"
                             key={slot}
                             onClick={() => setSelectedTime(slot)}
-                            className={`py-2 px-3 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer border text-center ${
+                            className={`min-h-11 py-2 px-3 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer border text-center ${
                               isSelected
                                 ? "bg-foreground text-background border-foreground font-bold shadow-sm"
                                 : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
@@ -315,7 +315,7 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Alex Morgan"
-                      className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
+                      className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-base lg:text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
                     />
                   </div>
 
@@ -332,7 +332,7 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@company.com"
-                        className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-base lg:text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
                       />
                     </div>
                     <div>
@@ -345,7 +345,7 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                         value={businessName}
                         onChange={(e) => setBusinessName(e.target.value)}
                         placeholder="e.g. Acme Corp or current URL"
-                        className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
+                        className="w-full rounded-xl bg-background border border-border px-3.5 py-2.5 text-base lg:text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -361,7 +361,7 @@ export default function DiscoveryScheduler({ id = "book-discovery" }: { id?: str
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Tell us what manual bottlenecks eat up your team's time, why your current platform is falling short, or your target launch date..."
-                      className="w-full rounded-xl bg-background border border-border p-3 text-base sm:text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none resize-none transition-colors"
+                      className="w-full rounded-xl bg-background border border-border p-3 text-base lg:text-sm text-foreground placeholder:text-muted-foreground/40 focus:border-foreground focus:outline-none resize-none transition-colors"
                     />
                   </div>
                 </div>

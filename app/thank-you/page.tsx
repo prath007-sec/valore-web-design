@@ -1,5 +1,6 @@
 "use client";
 
+import HeroBackground from "@/components/HeroBackground";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Calendar, Clock, Sparkles, Bot, ExternalLink } from "lucide-react";
@@ -15,7 +16,8 @@ function ThankYouContent() {
   const isConsultation = searchParams.get("type") === "consultation" || Boolean(date && time);
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-background text-foreground pt-20 pb-16 px-6 relative overflow-hidden">
+    <section className="min-h-screen flex items-center justify-center bg-background text-foreground pt-32 pb-16 px-6 relative overflow-hidden">
+      <HeroBackground />
       {/* Ambient background light */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#D4AF37]/5 blur-[150px] pointer-events-none rounded-full" />
 
@@ -62,8 +64,8 @@ function ThankYouContent() {
           transition={{ duration: 0.5, delay: 0.35 }}
         >
           {isConsultation
-            ? "Your 15-minute discovery call request has been registered. Our lead AI consultant, Pratham Verma, will review your submission and connect with you directly."
-            : "Thank you for reaching out! We've received your project details and our lead architect will deliver your customized blueprint directly."}
+            ? "Your request for a 15-minute call is in. Pratham will confirm the time by email."
+            : "Thanks for reaching out. Pratham has your project details and will reply by email within 24 hours."}
         </motion.p>
 
         {/* Scheduled Slot Summary Card */}

@@ -21,7 +21,7 @@ const scopeOptions = [
 const labelClass = "block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1";
 // text-base on mobile: iOS Safari zooms the page when a focused field is under 16px.
 const fieldClass =
-  "w-full rounded-xl border border-foreground/10 bg-foreground/[0.04] px-3.5 py-2.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-[#D4AF37] transition-colors";
+  "w-full rounded-xl border border-foreground/10 bg-foreground/[0.04] px-3.5 py-2.5 text-base lg:text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-[#D4AF37] transition-colors";
 
 export default function Hero() {
   const router = useRouter();
@@ -171,7 +171,7 @@ export default function Hero() {
                     {/* Honeypot: hidden from people, bots tick it */}
                     <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-                    <div className="grid gap-3.5 sm:grid-cols-2">
+                    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                       <div>
                         <label htmlFor="hero-name-input" className={labelClass}>
                           Full Name *
@@ -204,7 +204,7 @@ export default function Hero() {
                       </div>
                     </div>
 
-                    <div className="grid gap-3.5 sm:grid-cols-2">
+                    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                       <div>
                         <label htmlFor="hero-scope-input" className={labelClass}>
                           Project Type
@@ -234,7 +234,7 @@ export default function Hero() {
                           type="text"
                           value={budget}
                           onChange={(e) => setBudget(e.target.value)}
-                          placeholder="A rough range, or not sure yet"
+                          placeholder="Optional"
                           className={fieldClass}
                         />
                       </div>

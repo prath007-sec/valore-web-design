@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-const title = "Insights & Strategy";
+const title = "Blog";
 const description =
   "Expert articles on custom digital systems, performance architecture and business conversion strategies, from SEO basics to website costs and timelines.";
 
 export const metadata: Metadata = {
-  title: { default: "Insights & Strategy", template: "%s | Valore" },
+  title: { default: "Blog", template: "%s | Valore Web Design" },
   description,
   alternates: { canonical: "/blog" },
   openGraph: {

@@ -19,6 +19,8 @@ const navLinks = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  // Pages with their own booking card scroll to it instead of going home.
+  const bookingHref = ["/", "/contact", "/services", "/about", "/pricing"].includes(pathname) ? "#book-discovery" : "/#book-discovery";
   const { theme, toggleTheme } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -73,6 +75,7 @@ export default function Navbar() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
+                      aria-current={isActive ? "page" : undefined}
                       className={`group relative block py-1 font-mono text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${
                         isActive
                           ? "text-foreground font-semibold"
@@ -103,7 +106,7 @@ export default function Navbar() {
 
             {/* Book a call CTA */}
             <Link
-              href="/#book-discovery"
+              href={bookingHref}
               className="group hidden sm:inline-flex items-center rounded-full bg-foreground text-background px-5 py-2 text-[11px] font-mono tracking-[0.18em] uppercase transition-all duration-300 hover:opacity-90 shadow-md active:scale-[0.96]"
             >
               <RollingText duplicateClassName="text-background">
@@ -156,7 +159,7 @@ export default function Navbar() {
 
               <div className="space-y-3 pt-2">
                 <Link
-                  href="/#book-discovery"
+                  href={bookingHref}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="w-full inline-flex items-center justify-center rounded-full bg-foreground text-background font-mono text-xs tracking-wider uppercase py-4 px-6 active:scale-[0.96] shadow-xl"
                 >
@@ -174,8 +177,8 @@ export default function Navbar() {
             </div>
 
             <div className="max-w-md mx-auto w-full pt-8 border-t border-border flex items-center justify-between text-muted-foreground font-mono text-[10px] uppercase tracking-widest">
-              <span>Studio Valore &bull; Est. 2025</span>
-              <span>Custom Architecture</span>
+              <span>Est. 2025</span>
+              <span>Springfield, MO</span>
             </div>
           </motion.div>
         )}

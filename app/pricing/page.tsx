@@ -55,6 +55,7 @@ function FaqItem({ question, answer, index }: { question: string; answer: string
     >
       <button
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="w-full flex items-center justify-between py-5 text-left cursor-pointer group text-foreground"
       >
         <span className="font-semibold pr-4 font-sans tracking-wide text-sm sm:text-base uppercase text-foreground">

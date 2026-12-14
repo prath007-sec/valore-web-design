@@ -132,7 +132,7 @@ export default function UpgradeDemo() {
     return () => ro.disconnect();
   }, []);
 
-  // The ASCII band: a few columns of flickering gold characters at the split.
+  // The slider: a single column of gold characters at the split, no backing.
   useEffect(() => {
     const canvas = bandRef.current;
     if (!canvas) return;
@@ -149,18 +149,18 @@ export default function UpgradeDemo() {
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.font = "800 14px ui-monospace, SFMono-Regular, Menlo, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const cell = 13, cols = Math.floor(w / cell);
-      for (let c = 0; c < cols; c++) {
-        const edge = 1 - Math.abs((c + 0.5) / cols - 0.5) * 2; // brightest in the middle
-        for (let y = cell / 2; y < h; y += cell) {
-          const flicker = 0.35 + 0.65 * Math.abs(Math.sin(now / 300 + y * 0.07 + c * 1.7));
-          ctx.fillStyle = `rgba(212,175,55,${(edge * flicker).toFixed(2)})`;
-          const g = Math.floor((Math.sin(y * 12.9898 + c * 78.233 + Math.floor(now / 140)) * 43758.5453) % 1 * GLYPHS.length);
-          ctx.fillText(GLYPHS[Math.abs(g) % GLYPHS.length], c * cell + cell / 2, y);
-        }
+      // one column of characters, changing a few at a time
+      const cell = 16;
+      let row = 0;
+      for (let y = cell / 2; y < h; y += cell, row++) {
+        const tick = Math.floor(now / 450 + row * 0.37);
+        const g = Math.abs(Math.floor(Math.sin(row * 12.9898 + tick * 78.233) * 43758.5453)) % GLYPHS.length;
+        const glow = 0.7 + 0.3 * Math.sin(now / 500 + row * 0.6);
+        ctx.fillStyle = `rgba(212,175,55,${glow.toFixed(2)})`;
+        ctx.fillText(GLYPHS[g], w / 2, y);
       }
     };
     const loop = (now: number) => {
@@ -268,8 +268,8 @@ export default function UpgradeDemo() {
             <canvas
               ref={bandRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 h-full w-[28px] sm:w-[52px] -translate-x-1/2 [filter:drop-shadow(0_0_10px_rgba(212,175,55,0.6))]"
-              style={{ left: `${pos}%`, background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.78) 30%, rgba(0,0,0,0.78) 70%, transparent)" }}
+              className="pointer-events-none absolute top-0 h-full w-[18px] -translate-x-1/2 [filter:drop-shadow(0_0_1px_rgba(0,0,0,0.9))_drop-shadow(0_0_6px_rgba(212,175,55,0.55))]"
+              style={{ left: `${pos}%` }}
             />
             <input
               type="range"

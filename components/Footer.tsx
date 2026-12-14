@@ -84,9 +84,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Oversized pixel wordmark: R, E and the dot float off the baseline */}
-        <PixelWordmark className="mt-10 pb-8 sm:pb-12" />
       </div>
+
+      {/* Full-width pixel wordmark: R and E float; E is half built */}
+      <PixelWordmark className="mt-16 pb-6 sm:mt-24 sm:pb-8" />
     </footer>
   );
 }
